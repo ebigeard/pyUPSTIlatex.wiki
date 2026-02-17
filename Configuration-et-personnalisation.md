@@ -1,7 +1,7 @@
-## Configuration
+# Configuration
 
 A détailler...
 
-## Personnalisation
+# Personnalisation
 
-A détailler
+A détailler...
