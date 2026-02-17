@@ -6,7 +6,7 @@
 
 Bienvenue sur le wiki de pyUPSTIlatex ! C'est pas parfait, c'est pas complet, mais ça peut aider !
 
-# Sections
+# Sommaire
 
 Section du wiki (on peut les consulter dans l'ordre... ou pas) : 
 
