@@ -46,8 +46,8 @@ L'idée est de créer une surcouche python qui n'empêchera pas la gestion class
 pyUPSTIlatex/
 ├── 📁 pyupstilatex/               # Code source principal
 │   ├── 📁 config/                 # Configuration par défaut
-│   │   ├── ⚙️ pyUPSTIlatex.json   # Possiblité de mettre à jour par le CLI
-│   │   └── ⚙️ config.default.toml # Configuration métier par défaut
+│   │   ├── 📄 pyUPSTIlatex.json   # Possiblité de mettre à jour par le CLI
+│   │   └── 📄 config.default.toml # Configuration métier par défaut
 │   ├── 📄 accessibilite.py        # Configuration des fichiers accessibles
 │   ├── 📄 cli.py                  # Interface en ligne de commande
 │   ├── 📄 config.py               # Gestion de la configuration
@@ -71,10 +71,10 @@ pyUPSTIlatex/
 │   └── 📁 UPSTI_Document/         # UPSTI_Document (rétrocompatibilité)
 ├── 📁 custom/                     # Configuration personnalisée (non versionné)
 │   ├── 📁 templates/              # Overrides des templates LaTeX et YAML
-│   ├── ⚙️ .env                    # Secrets (FTP, etc.)
-│   ├── ⚙️ .env.template           # Secrets (Template à dupliquer)
-│   ├── ⚙️ config.toml             # Surcharge de configuration
-│   ├── ⚙️ config.toml.template    # Surcharge de configuration (Template à dupliquer)
+│   ├── 📄 .env                    # Secrets (FTP, etc.)
+│   ├── 📄 .env.template           # Secrets (Template à dupliquer)
+│   ├── 📄 config.toml             # Surcharge de configuration
+│   ├── 📄 config.toml.template    # Surcharge de configuration (Template à dupliquer)
 │   └── 📄 document.py.template    # Template de classe personnalisée
 └── 📁 exemples/                   # Exemples
 ```
