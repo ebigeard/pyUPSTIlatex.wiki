@@ -318,33 +318,41 @@ code TD/mecanique/_poly/poly.yaml
 # ============================================================================
 # Configuration du poly
 # ============================================================================
-type: td
-titre: "Poly TD - Mécanique"
-sous_titre: "Premier semestre - PT"
+version_latex: UPSTI_Document
 
-# ============================================================================
-# Liste des documents à inclure
-# ============================================================================
-documents:
-  - path: "../TD01-cinematique.tex"
-    inclure: true
-    titre: "TD01 - Cinématique du point"
-    description: "Étude du mouvement"
+metadonnees:
+  type_document: td
+  titre: Dynamique
+  thematique: pfd
+  variante: jean-zay
+  classe: PT
+  version: '1.0'
+  competences:
+    PTSI-PT:
+      '2021':
+      - B2-10
+      - B2-12
+      - C1-05
+      - C2-08
+      - C2-09
+      - F2-03
 
-  - path: "../TD02-dynamique.tex"
-    inclure: true
-    titre: "TD02 - Dynamique"
-    description: "Principe fondamental de la dynamique"
+parametres_compilation:
+  versions_accessibles:
+  - dys
 
-  - path: "../TD03-energetique.tex"
-    inclure: true
-    titre: "TD03 - Énergétique"
-    description: "Théorèmes énergétiques"
+logo: ../../../../Cours/LaTeX/src/images/Pdg-dynamique.png
 
-  - path: "../TD04-liaisons.tex"
-    inclure: false # Ce TD ne sera pas inclus dans le poly
-    titre: "TD04 - Liaisons"
-    description: "Modélisation des liaisons"
+fichiers:
+- section: TD d'application directe du cours
+  liste:
+  - D:/tmp/DynTest/TD/Matrices d'inertie/LaTeX/PFD-PT-TD-calcul_de_matrices_d_inertie.tex
+- section: TD
+  liste:
+  - D:/tmp/DynTest/TD/Appontage/LaTeX/PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex
+  - D:/tmp/DynTest/TD/Arbre de navire/LaTeX/PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex
+  - D:/tmp/DynTest/TD/Bras de robot à muscles artificiels/LaTeX/PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex
+  - D:/tmp/DynTest/TD/Équilibreuse/LaTeX/PFD-PT-TD-equilibreuse.tex
 ```
 
 #### Modifications courantes
