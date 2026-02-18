@@ -4,10 +4,10 @@
 
 ```text
 pyupstilatex/
-├── config/
+├── 📁 config/
 │   ├── pyUPSTIlatex.json      # Données de configuration (versionné)
 │   └── config.default.toml    # Configuration par défaut (versionné)
-├── custom/
+├── 📁 custom/
 │   ├── .env                    # Secrets (non versionné)
 │   ├── .env.template           # Template pour les secrets
 │   ├── config.toml             # Overrides locaux (non versionné)
