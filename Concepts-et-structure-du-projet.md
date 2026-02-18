@@ -66,6 +66,9 @@ pyUPSTIlatex/
 │   ├── commandes_windows/      # Scripts .cmd
 │   ├── icones_et_logos/        # Icônes et logos
 │   └── yaml/                   # Configs YAML
+├── latex/                      # Packages LaTeX et documentation
+│   ├── upsti-latex/            # upsti-latex (en cours de développement)
+│   └── UPSTI_Document/         # UPSTI_Document (rétrocompatibilité)
 ├── custom/                     # Configuration personnalisée (non versionné)
 │   ├── .env                    # Secrets (FTP, etc.)
 │   ├── .env.template           # Secrets (Template à dupliquer)
