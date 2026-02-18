@@ -16,3 +16,5 @@ Bienvenue sur le wiki de **pyUPSTIlatex** ! C'est pas parfait, c'est pas complet
 5. [Commandes CLI](https://github.com/ebigeard/pyUPSTIlatex/wiki/Commandes-CLI)
 6. [Tâches usuelles](https://github.com/ebigeard/pyUPSTIlatex/wiki/Tâches-usuelles)
 
+
+> NOTE : certaines de ces pages ont été automatiquement créées par Github Copilot. Je sais, c'est pas bien, mais j'ai pas le temps de faire une jolie doc à la main !
