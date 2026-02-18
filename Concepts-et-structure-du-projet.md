@@ -1,3 +1,11 @@
+# Concepts
+
+En tant que professeur de S2I en CPGE, je dois gérer une grande quantité de documents pédagogiques (plus de 600 cours, TD, TP, colles, QCM, DS, DM, etc.), avec de nombreux contenus scientifiques (équations, schémas, graphiques, etc.). Ce volume de documents à gérer rend la tâche ardue. Uniformiser et maintenir ces documents nécessite un peu d'organisation, et rend incontournables un certain nombre de micro tâches rébarbatives qu'il serait intéressant d'automatiser.
+
+L'objectif de ce projet est donc de faciliter cette gestion, en essayant d'atteindre les objectifs suivants :
+
+## Création des documents pédagogiques
+
 # Structure du projet
 
 ```text
