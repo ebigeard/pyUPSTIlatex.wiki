@@ -1,10 +1,38 @@
-# Concepts
+# Problématique
 
 En tant que professeur de S2I en CPGE, je dois gérer une grande quantité de documents pédagogiques (plus de 600 cours, TD, TP, colles, QCM, DS, DM, etc.), avec de nombreux contenus scientifiques (équations, schémas, graphiques, etc.). Ce volume de documents à gérer rend la tâche ardue. Uniformiser et maintenir ces documents nécessite un peu d'organisation, et rend incontournables un certain nombre de micro tâches rébarbatives qu'il serait intéressant d'automatiser.
 
+## Objectifs
+
 L'objectif de ce projet est donc de faciliter cette gestion, en essayant d'atteindre les objectifs suivants :
 
-## Création des documents pédagogiques
+### Créer des documents pédagogiques uniformisés
+
+- Utiliser LaTeX pour faciliter l'écriture de documents scientifiques et utiliser une approche plus sémantique qu'un document Word, par exemple 
+- Utiliser des packages LaTeX métier pour faciliter l'écriture de documents de S2I (et d'ITC)
+- Utiliser des packages LaTeX pour uniformiser l'apparence des documents
+- Permettre la création simultanée des versions prof, élève, à compéter ainsi que des versions spécifiques (élèves dys, déficients visuels, etc.)
+
+### Maintenir les fichiers
+
+- Adapter les documents rapidement en cas de mutation/changement de classe/filière
+- Disposer d'un système de versionning des documents
+- Permettre l'utilisation de scripts pour modifier les documents par lot
+
+### Gestion des fichiers
+
+- Gérer automatiquement le nommage des fichiers en fonction de leur contenu
+- Gérer automatiquement l'arborescence des fichiers
+
+### Partage des documents
+
+- Utiliser des packages LaTeX standardisés pour faciliter l'échange de documents LaTeX entre collègues
+- Dissocier le contenu de la mise en forme (template) des documents pour faciliter l'adaptation à des templates personnels
+- Permettre la mise à jour automatique d'un site ou d'un dépôt distant (sans travail supplémentaire)
+
+## Idée générale
+
+Image
 
 # Structure du projet
 
