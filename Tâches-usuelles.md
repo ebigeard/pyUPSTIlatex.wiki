@@ -359,64 +359,11 @@ fichiers:
 
 ##### Exclure un document du poly
 
-Mettre `inclure: false` :
-
-```yaml
-- path: "../TD03-energetique.tex"
-  inclure: false # Ce document sera ignoré
-  titre: "TD03 - Énergétique"
-```
-
-##### Modifier le titre du poly
-
-```yaml
-titre: "Poly TD - Mécanique du solide"
-sous_titre: "Semestre 1 - PTSI 2025-2026"
-```
+Il suffit de le supprimer de la liste.
 
 ##### Réorganiser l'ordre des documents
 
 Déplacer les blocs dans l'ordre souhaité (l'ordre dans le fichier YAML détermine l'ordre dans le poly).
-
-##### Modifier les titres des documents
-
-```yaml
-- path: "../TD01-cinematique.tex"
-  inclure: true
-  titre: "TD01 - Cinématique (version simplifiée)" # Titre modifié
-```
-
-#### Exemple de fichier poly.yaml complet modifié
-
-```yaml
-type: td
-titre: "Poly TD - Mécanique - Semestre 1"
-sous_titre: "PTSI - Lycée Ampère - 2025-2026"
-
-documents:
-  # Cinématique
-  - path: "../TD01-cinematique-point.tex"
-    inclure: true
-    titre: "TD01 - Cinématique du point"
-
-  - path: "../TD02-cinematique-solide.tex"
-    inclure: true
-    titre: "TD02 - Cinématique du solide"
-
-  # Dynamique
-  - path: "../TD03-PFD-translation.tex"
-    inclure: true
-    titre: "TD03 - PFD en translation"
-
-  - path: "../TD04-PFD-rotation.tex"
-    inclure: true
-    titre: "TD04 - PFD en rotation"
-
-  # TD avancé (exclu pour ce semestre)
-  - path: "../TD05-systemes-complexes.tex"
-    inclure: false
-    titre: "TD05 - Systèmes complexes"
-```
 
 ---
 
