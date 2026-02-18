@@ -1,1 +1,1159 @@
-Commandes CLI
+# Guide des commandes CLI
+
+Ce guide détaille toutes les commandes disponibles dans **pyUPSTIlatex** avec leurs options et exemples d'utilisation.
+
+## Table des matières
+
+1. [Utilisation générale](#utilisation-générale)
+2. [Options globales](#options-globales)
+3. [Commande `version`](#commande-version)
+4. [Commande `infos`](#commande-infos)
+5. [Commande `liste-fichiers`](#commande-liste-fichiers)
+6. [Commande `compile`](#commande-compile)
+7. [Commande `poly`](#commande-poly)
+8. [Commande `update-config`](#commande-update-config)
+9. [Commande `prepare`](#commande-prepare)
+10. [Exemples de workflows](#exemples-de-workflows)
+
+---
+
+## Utilisation générale
+
+La syntaxe générale des commandes pyUPSTIlatex est :
+
+```bash
+pyUPSTIlatex [OPTIONS_GLOBALES] COMMANDE [OPTIONS_COMMANDE] [ARGUMENTS]
+```
+
+Pour obtenir de l'aide :
+
+```bash
+# Aide générale
+pyUPSTIlatex --help
+
+# Aide sur une commande spécifique
+pyUPSTIlatex COMMANDE --help
+```
+
+---
+
+## Options globales
+
+Ces options s'appliquent à toutes les commandes et doivent être placées **avant** le nom de la commande.
+
+### `--log-file` / `-L`
+
+Enregistre les messages dans un fichier de log.
+
+**Syntaxe :**
+
+```bash
+pyUPSTIlatex --log-file CHEMIN_FICHIER COMMANDE [...]
+pyUPSTIlatex -L CHEMIN_FICHIER COMMANDE [...]
+```
+
+**Exemple :**
+
+```bash
+pyUPSTIlatex --log-file ~/logs/compilation.log compile document.tex
+pyUPSTIlatex -L C:\Logs\ma_compilation.txt compile mon_dossier/
+```
+
+### `--no-verbose`
+
+Désactive les messages d'information (mode silencieux, seules les erreurs sont affichées).
+
+**Syntaxe :**
+
+```bash
+pyUPSTIlatex --no-verbose COMMANDE [...]
+```
+
+**Exemple :**
+
+```bash
+pyUPSTIlatex --no-verbose compile dossier_cours/
+```
+
+---
+
+## Commande `version`
+
+Affiche la version du document (pyUPSTIlatex et LaTeX).
+
+### Syntaxe
+
+```bash
+pyUPSTIlatex version FICHIER
+```
+
+### Arguments
+
+| Argument  | Type   | Description                              |
+| --------- | ------ | ---------------------------------------- |
+| `FICHIER` | Chemin | Chemin vers le fichier `.tex` à analyser |
+
+### Exemples
+
+```bash
+# Afficher la version d'un document
+pyUPSTIlatex version cours/CI01-cinematique.tex
+
+# Avec log
+pyUPSTIlatex -L versions.log version TD/TD01.tex
+```
+
+### Sortie
+
+La commande affiche :
+
+- Version pyUPSTIlatex détectée (ex: `v2.0`)
+- Version LaTeX détectée (ex: `UPSTI_Document`, `upsti-latex`)
+
+**Exemple de sortie :**
+
+```
+═══════════════════════════════════════════════════════════
+VERSION : CI01-cinematique.tex
+═══════════════════════════════════════════════════════════
+
+✓ Version correctement détectée
+  pyUPSTIlatex : v2.0
+  latex : UPSTI_Document
+
+───────────────────────────────────────────────────────────
+```
+
+---
+
+## Commande `infos`
+
+Affiche les informations complètes du document : version, métadonnées, et détection d'erreurs.
+
+### Syntaxe
+
+```bash
+pyUPSTIlatex infos FICHIER
+```
+
+### Arguments
+
+| Argument  | Type   | Description                              |
+| --------- | ------ | ---------------------------------------- |
+| `FICHIER` | Chemin | Chemin vers le fichier `.tex` à analyser |
+
+### Exemples
+
+```bash
+# Afficher toutes les infos d'un document
+pyUPSTIlatex infos cours/CI02-dynamique.tex
+
+# Mode silencieux
+pyUPSTIlatex --no-verbose infos document.tex
+```
+
+### Sortie
+
+La commande affiche :
+
+1. **Version** du document (pyUPSTIlatex + LaTeX)
+2. **Métadonnées** extraites du fichier :
+   - Titre, auteur, classe, matière
+   - Chapitre, numéro, version
+   - Date, durée, etc.
+3. **Légende des symboles** :
+   - `=>` (vert) : valeur définie dans le fichier
+   - `=>` (vert clair) : valeur déduite automatiquement
+   - `=>` (gris) : valeur par défaut utilisée
+   - `=>` (orange) : warning (valeur corrigée)
+   - `=>` (rouge) : erreur (valeur ignorée)
+   - `=>` (bleu clair) : information
+
+**Exemple de sortie :**
+
+```
+═══════════════════════════════════════════════════════════
+INFOS : TD01-cinematique.tex
+═══════════════════════════════════════════════════════════
+
+Version
+  pyUPSTIlatex : v2.0
+  latex : UPSTI_Document
+
+───────────────────────────────────────────────────────────
+
+       titre => TD01 - Cinématique du point
+      auteur => Emmanuel Bigeard
+      classe => PT
+     matiere => S2I
+    chapitre => Mécanique
+      numero => 01
+     version => 1.2
+        date => 2026-02-18
+       duree => 2h
+
+───────────────────────────────────────────────────────────
+
+=> valeur définie, => valeur déduite, => valeur par défaut
+=> WARNING, => ERROR, => INFO
+───────────────────────────────────────────────────────────
+```
+
+---
+
+## Commande `liste-fichiers`
+
+Liste tous les fichiers LaTeX compatibles UPSTI_Document/upsti-latex dans un ou plusieurs dossiers.
+
+### Syntaxe
+
+```bash
+pyUPSTIlatex liste-fichiers [OPTIONS] [DOSSIERS...]
+```
+
+### Arguments
+
+| Argument   | Type      | Description                                    |
+| ---------- | --------- | ---------------------------------------------- |
+| `DOSSIERS` | Chemin(s) | Un ou plusieurs dossiers à scanner (optionnel) |
+
+> **Note** : Si aucun dossier n'est spécifié, utilise la configuration `[traitement_par_lot].dossiers_a_traiter` du fichier `config.toml`.
+
+### Options
+
+#### `--exclude`
+
+Motifs d'exclusion au format glob (peut être répété).
+
+**Syntaxe :**
+
+```bash
+pyUPSTIlatex liste-fichiers --exclude "MOTIF1" --exclude "MOTIF2" DOSSIER
+```
+
+**Exemple :**
+
+```bash
+pyUPSTIlatex liste-fichiers --exclude "*_old*" --exclude "*backup*" cours/
+```
+
+> Si absent, utilise `OS_TRAITEMENT_PAR_LOT_FICHIERS_A_EXCLURE` du fichier `.env`.
+
+#### `--show-full-path`
+
+Affiche le chemin complet au lieu du chemin tronqué (par défaut limité à 88 caractères).
+
+**Exemple :**
+
+```bash
+pyUPSTIlatex liste-fichiers --show-full-path cours/
+```
+
+#### `--filter-mode`
+
+Mode de filtrage des fichiers selon leur compatibilité.
+
+**Valeurs possibles :**
+
+- `compatible` (défaut) : uniquement les fichiers compatibles pyUPSTIlatex
+- `incompatible` : uniquement les fichiers non compatibles
+- `all` : tous les fichiers `.tex`
+
+**Exemple :**
+
+```bash
+# Lister seulement les fichiers incompatibles
+pyUPSTIlatex liste-fichiers --filter-mode incompatible cours/
+
+# Lister tous les fichiers .tex
+pyUPSTIlatex liste-fichiers --filter-mode all cours/
+```
+
+#### `--compilability`
+
+Mode de filtrage selon la possibilité de compilation.
+
+**Valeurs possibles :**
+
+- `all` (défaut) : tous les fichiers
+- `compilable` : uniquement les fichiers compilables
+- `non-compilable` : uniquement les fichiers non compilables
+
+**Exemple :**
+
+```bash
+# Lister seulement les fichiers compilables
+pyUPSTIlatex liste-fichiers --compilability compilable cours/
+```
+
+### Exemples
+
+```bash
+# Lister les fichiers d'un dossier
+pyUPSTIlatex liste-fichiers cours/
+
+# Lister les fichiers de plusieurs dossiers
+pyUPSTIlatex liste-fichiers cours/ TD/ TP/
+
+# Utiliser la configuration (aucun argument)
+pyUPSTIlatex liste-fichiers
+
+# Combinaison d'options
+pyUPSTIlatex liste-fichiers \
+  --filter-mode compatible \
+  --compilability compilable \
+  --exclude "*_backup*" \
+  --show-full-path \
+  cours/
+```
+
+### Sortie
+
+La commande affiche :
+
+- Nombre total de fichiers trouvés
+- Liste des fichiers avec leur version
+- Chemins des fichiers (tronqués ou complets selon l'option)
+
+**Exemple de sortie :**
+
+```
+═══════════════════════════════════════════════════════════
+LISTE des fichiers UPSTI_document contenus dans : cours/
+═══════════════════════════════════════════════════════════
+
+CI01-cinematique.tex          │ v2.0 - UPSTI_Document
+CI02-dynamique.tex            │ v2.0 - UPSTI_Document
+CI03-energetique.tex          │ v2.0 - upsti-latex
+
+3 fichier(s) trouvé(s)
+───────────────────────────────────────────────────────────
+```
+
+---
+
+## Commande `compile`
+
+Compile un fichier `.tex` ou tous les fichiers compatibles d'un dossier.
+
+### Syntaxe
+
+```bash
+pyUPSTIlatex compile [OPTIONS] FICHIER_OU_DOSSIER
+```
+
+### Arguments
+
+| Argument             | Type   | Description                          |
+| -------------------- | ------ | ------------------------------------ |
+| `FICHIER_OU_DOSSIER` | Chemin | Fichier `.tex` ou dossier à compiler |
+
+### Options
+
+#### `--mode` / `-m`
+
+Mode de compilation.
+
+**Valeurs possibles :**
+
+- `normal` (défaut) : compilation standard
+- `quick` : compilation rapide (une seule passe)
+- `deep` : compilation complète (régénération totale, plusieurs passes)
+
+**Exemple :**
+
+```bash
+# Compilation rapide
+pyUPSTIlatex compile --mode quick document.tex
+pyUPSTIlatex compile -m quick document.tex
+
+# Compilation complète
+pyUPSTIlatex compile --mode deep document.tex
+```
+
+#### `--dry-run`
+
+Mode test : affiche les actions sans les exécuter (simulation).
+
+**Exemple :**
+
+```bash
+# Simuler une compilation
+pyUPSTIlatex compile --dry-run document.tex
+
+# Simuler une compilation complète d'un dossier
+pyUPSTIlatex compile --mode deep --dry-run cours/
+```
+
+### Comportement
+
+#### Compilation d'un fichier unique
+
+```bash
+pyUPSTIlatex compile document.tex
+```
+
+- Compile immédiatement le fichier
+- Affiche les détails de la compilation
+- Génère les versions configurées (prof, élève, etc.)
+- Upload FTP si configuré
+
+#### Compilation d'un dossier
+
+```bash
+pyUPSTIlatex compile cours/
+```
+
+1. Scan du dossier pour trouver les fichiers compatibles et compilables
+2. Affichage de la liste des fichiers trouvés
+3. **Demande de confirmation** avant de lancer la compilation
+4. Compilation séquentielle de tous les fichiers
+5. Rapport final avec succès/warnings/erreurs
+
+> **Note** : La compilation par lot peut être très longue selon le nombre de fichiers.
+
+### Exemples
+
+```bash
+# Compiler un seul document
+pyUPSTIlatex compile TD/TD01.tex
+
+# Compiler tous les documents d'un dossier
+pyUPSTIlatex compile cours/
+
+# Compilation rapide d'un dossier
+pyUPSTIlatex compile -m quick TD/
+
+# Compilation complète avec simulation
+pyUPSTIlatex compile --mode deep --dry-run TP/
+
+# Compilation silencieuse avec log
+pyUPSTIlatex --no-verbose -L compilation.log compile cours/
+```
+
+### Sortie
+
+**Pour un fichier unique :**
+
+```
+═══════════════════════════════════════════════════════════
+COMPILATION de TD01-cinematique.tex
+═══════════════════════════════════════════════════════════
+
+✓ Détection de la version : v2.0 - UPSTI_Document
+✓ Compilation prof : TD01-cinematique-prof.pdf
+✓ Compilation élève : TD01-cinematique-eleve.pdf
+✓ Upload FTP : OK
+
+───────────────────────────────────────────────────────────
+✓ Compilation réussie
+───────────────────────────────────────────────────────────
+```
+
+**Pour un dossier :**
+
+```
+═══════════════════════════════════════════════════════════
+COMPILATION de cours/
+═══════════════════════════════════════════════════════════
+
+Recherche de tous les fichiers tex UPSTI_document à compiler
+───────────────────────────────────────────────────────────
+
+CI01-cinematique.tex  │ v2.0 - UPSTI_Document
+CI02-dynamique.tex    │ v2.0 - UPSTI_Document
+CI03-energetique.tex  │ v2.0 - upsti-latex
+
+───────────────────────────────────────────────────────────
+Souhaitez-vous réellement compiler ces 3 documents
+(la procédure peut être très longue) ? (O/N)
+───────────────────────────────────────────────────────────
+ > O
+
+Démarrage de la compilation...
+───────────────────────────────────────────────────────────
+1/3 - CI01-cinematique.tex
+  ✓ OK !
+2/3 - CI02-dynamique.tex
+  ⚠ Compilation partielle
+3/3 - CI03-energetique.tex
+  ✓ OK !
+
+───────────────────────────────────────────────────────────
+Compilation terminée :
+  - 1 fichier partiellement compilé :
+      - CI02-dynamique.tex
+───────────────────────────────────────────────────────────
+```
+
+---
+
+## Commande `poly`
+
+Crée un poly (recueil de TD/TP/Colles) à partir de plusieurs fichiers ou compile le poly à partir du fichier YAML.
+
+### Syntaxe
+
+```bash
+pyUPSTIlatex poly [OPTIONS] DOSSIER_OU_FICHIER_YAML
+```
+
+### Arguments
+
+| Argument                  | Type   | Description                                           |
+| ------------------------- | ------ | ----------------------------------------------------- |
+| `DOSSIER_OU_FICHIER_YAML` | Chemin | Dossier contenant les fichiers OU fichier `poly.yaml` |
+
+### Options
+
+#### `--type` / `-t`
+
+Type de poly à créer.
+
+**Valeurs possibles :**
+
+- `td` (défaut) : poly de TD
+- `colle` : poly de colle
+- `tp` : poly de TP
+
+**Exemple :**
+
+```bash
+pyUPSTIlatex poly --type colle colles/semestre1/
+pyUPSTIlatex poly -t tp TP/mecanique/
+```
+
+### Comportement
+
+La commande `poly` fonctionne en **deux étapes** :
+
+#### Étape 1 : Génération du fichier YAML
+
+Lorsqu'on passe un **dossier** en argument :
+
+```bash
+pyUPSTIlatex poly --type td TD/semestre1/
+```
+
+1. Scan du dossier pour trouver les fichiers compatibles
+2. Création d'un fichier `poly.yaml` dans `_poly/` (sous-dossier créé automatiquement)
+3. Le fichier YAML contient la liste des documents à inclure
+
+**Structure créée :**
+
+```
+TD/semestre1/
+├── TD01.tex
+├── TD02.tex
+├── TD03.tex
+└── _poly/
+    └── poly.yaml
+```
+
+#### Étape 2 : Compilation du poly
+
+Lorsqu'on passe le **fichier YAML** en argument :
+
+```bash
+pyUPSTIlatex poly TD/semestre1/_poly/poly.yaml
+```
+
+1. Lecture du fichier YAML
+2. Compilation LaTeX du poly
+3. Génération des PDFs (versions prof/élève selon configuration)
+
+### Le fichier `poly.yaml`
+
+Le fichier YAML généré peut être édité pour personnaliser le poly :
+
+```yaml
+# Configuration du poly
+type: td
+titre: "Poly TD - Semestre 1"
+sous_titre: "Mécanique"
+
+# Liste des documents à inclure
+documents:
+  - path: "../TD01.tex"
+    inclure: true
+    titre: "TD01 - Cinématique"
+
+  - path: "../TD02.tex"
+    inclure: true
+    titre: "TD02 - Dynamique"
+
+  - path: "../TD03.tex"
+    inclure: false # Ce TD sera exclu
+    titre: "TD03 - Énergétique"
+```
+
+### Exemples
+
+```bash
+# Étape 1 : Créer le fichier YAML pour les TD
+pyUPSTIlatex poly TD/semestre1/
+
+# Éditer le fichier généré si nécessaire
+# nano TD/semestre1/_poly/poly.yaml
+
+# Étape 2 : Compiler le poly
+pyUPSTIlatex poly TD/semestre1/_poly/poly.yaml
+
+# Tout en une fois avec un type spécifique
+pyUPSTIlatex poly --type colle colles/S1/
+pyUPSTIlatex poly colles/S1/_poly/poly.yaml
+```
+
+### Sortie
+
+**Étape 1 (génération YAML) :**
+
+```
+═══════════════════════════════════════════════════════════
+CRÉATION DU FICHIER YAML à partir de TD/semestre1/
+═══════════════════════════════════════════════════════════
+
+✓ 5 documents trouvés
+✓ Fichier YAML créé : TD/semestre1/_poly/poly.yaml
+
+Prochaine étape :
+  1. Éditer le fichier poly.yaml si nécessaire
+  2. Compiler le poly avec :
+     pyUPSTIlatex poly TD/semestre1/_poly/poly.yaml
+
+───────────────────────────────────────────────────────────
+```
+
+**Étape 2 (compilation) :**
+
+```
+═══════════════════════════════════════════════════════════
+CRÉATION DU POLY à partir du fichier YAML
+═══════════════════════════════════════════════════════════
+
+✓ Lecture du fichier poly.yaml
+✓ 4 documents inclus (1 exclu)
+✓ Génération du poly prof : poly-TD-S1-prof.pdf
+✓ Génération du poly élève : poly-TD-S1-eleve.pdf
+
+───────────────────────────────────────────────────────────
+✓ Les polys PDF ont été créés avec succès
+───────────────────────────────────────────────────────────
+```
+
+---
+
+## Commande `update-config`
+
+Met à jour le fichier `pyUPSTIlatex.json` depuis le serveur distant.
+
+Ce fichier contient les métadonnées de configuration (thématiques, chapitres, etc.) nécessaires au bon fonctionnement de pyUPSTIlatex.
+
+### Syntaxe
+
+```bash
+pyUPSTIlatex update-config
+```
+
+### Arguments
+
+Aucun argument requis.
+
+### Options
+
+Aucune option spécifique.
+
+### Exemples
+
+```bash
+# Mettre à jour la configuration
+pyUPSTIlatex update-config
+
+# Avec log
+pyUPSTIlatex -L update.log update-config
+```
+
+### Comportement
+
+1. Vérifie si le fichier local existe et affiche sa version
+2. Télécharge la dernière version depuis `https://s2i.bigeard.me`
+3. Compare les versions
+4. Crée ou met à jour le fichier local `custom/pyUPSTIlatex.json`
+
+### Sortie
+
+**Si le fichier n'existe pas :**
+
+```
+═══════════════════════════════════════════════════════════
+MISE À JOUR du fichier de configuration : pyUPSTIlatex.json
+═══════════════════════════════════════════════════════════
+
+Vérification de la version du fichier pyUPSTIlatex.json...
+  ⚠ Le fichier de configuration n'existe pas
+
+Récupération de la configuration depuis https://s2i.bigeard.me
+  ✓ Version distante récupérée : 2.0.5 (2026-02-15)
+
+Écriture du fichier pyUPSTIlatex.json...
+  ✓ Fichier pyUPSTIlatex.json créé avec succès.
+
+───────────────────────────────────────────────────────────
+```
+
+**Si le fichier est à jour :**
+
+```
+═══════════════════════════════════════════════════════════
+MISE À JOUR du fichier de configuration : pyUPSTIlatex.json
+═══════════════════════════════════════════════════════════
+
+Vérification de la version du fichier pyUPSTIlatex.json...
+  ✓ Version actuelle : 2.0.5 (2026-02-15)
+
+Récupération de la configuration depuis https://s2i.bigeard.me
+  ✓ Version distante récupérée : 2.0.5 (2026-02-15)
+
+───────────────────────────────────────────────────────────
+ℹ pyUPSTIlatex.json est à jour.
+───────────────────────────────────────────────────────────
+```
+
+**Si une mise à jour est disponible :**
+
+```
+═══════════════════════════════════════════════════════════
+MISE À JOUR du fichier de configuration : pyUPSTIlatex.json
+═══════════════════════════════════════════════════════════
+
+Vérification de la version du fichier pyUPSTIlatex.json...
+  ✓ Version actuelle : 2.0.3 (2026-01-10)
+
+Récupération de la configuration depuis https://s2i.bigeard.me
+  ✓ Version distante récupérée : 2.0.5 (2026-02-15)
+
+Écriture du fichier pyUPSTIlatex.json...
+  ✓ Fichier pyUPSTIlatex.json mis à jour avec succès.
+
+───────────────────────────────────────────────────────────
+```
+
+### Quand utiliser cette commande ?
+
+- Lors de la première installation
+- Après une mise à jour de pyUPSTIlatex
+- Lorsque de nouvelles thématiques ou chapitres sont ajoutés
+- En cas d'erreur de détection de métadonnées
+
+---
+
+## Commande `prepare`
+
+Prépare ou convertit un dossier de documents pour être compatible avec une version cible de pyUPSTIlatex.
+
+Cette commande est utile pour :
+
+- Migrer d'anciennes versions vers pyUPSTIlatex v2
+- Réorganiser l'arborescence des fichiers
+- Ajouter les fichiers YAML de métadonnées
+
+### Syntaxe
+
+```bash
+pyUPSTIlatex prepare [OPTIONS] DOSSIER
+```
+
+### Arguments
+
+| Argument  | Type   | Description                                |
+| --------- | ------ | ------------------------------------------ |
+| `DOSSIER` | Chemin | Dossier contenant les documents à préparer |
+
+### Options
+
+#### `--version` / `-c`
+
+Version cible pour la conversion.
+
+**Valeurs possibles :**
+
+- `pyupstilatex_v2` (défaut et seule option actuellement)
+
+**Exemple :**
+
+```bash
+pyUPSTIlatex prepare --version pyupstilatex_v2 anciens_cours/
+pyUPSTIlatex prepare -c pyupstilatex_v2 TD/
+```
+
+### Comportement
+
+La commande fonctionne de manière **interactive** :
+
+1. **Scan du dossier** pour trouver tous les fichiers compatibles
+2. **Affichage de la liste** des fichiers trouvés avec numérotation
+3. **Questions interactives** :
+   - Quels fichiers doivent être complètement ignorés ?
+   - Quels fichiers ne doivent pas être compilés automatiquement ?
+   - Quelle thématique utiliser pour ces documents ?
+4. **Préparation** de chaque document :
+   - Renommage si nécessaire
+   - Ajout de métadonnées YAML
+   - Réorganisation de l'arborescence
+
+### Exemples
+
+```bash
+# Préparer un dossier de cours
+pyUPSTIlatex prepare cours/mecanique/
+
+# Préparer avec log
+pyUPSTIlatex -L preparation.log prepare TD/semestre1/
+```
+
+### Sortie interactive
+
+```
+═══════════════════════════════════════════════════════════
+CONVERSION de cours/mecanique/ vers pyUPSTIlatex v2
+═══════════════════════════════════════════════════════════
+
+Recherche de tous les fichiers tex UPSTI_document à traiter
+───────────────────────────────────────────────────────────
+
+ 1. CI01-cinematique.tex       │ v1.0 - UPSTI_Document
+ 2. CI02-dynamique.tex          │ v1.0 - UPSTI_Document
+ 3. CI03-energetique.tex        │ v1.5 - UPSTI_Document
+ 4. ancien-cours-backup.tex     │ v1.0 - UPSTI_Document
+
+───────────────────────────────────────────────────────────
+Vos choix pour ces fichiers
+───────────────────────────────────────────────────────────
+
+Indiquer les numéros des fichiers qui devront être complètement
+ignorés, séparés par des virgules (ex: 2,5,7).
+Laisser vide pour traiter tous les fichiers.
+    > 4
+
+  ✓ Marqué pour ignorer : ancien-cours-backup.tex
+
+───────────────────────────────────────────────────────────
+
+Indiquer les numéros des fichiers qui ne devront pas être
+automatiquement compilés, séparés par des virgules (ex: 2,5,7).
+Laisser vide pour traiter tous les fichiers.
+    > 3
+
+  ✓ Marqué pour ne pas compiler : CI03-energetique.tex
+
+───────────────────────────────────────────────────────────
+
+Quelle doit être la thématique utilisée pour ces documents ?
+    > mecanique
+
+  ✓ Thématique sélectionnée : Mécanique (mecanique)
+
+───────────────────────────────────────────────────────────
+Préparation des documents
+───────────────────────────────────────────────────────────
+
+Préparation de CI01-cinematique.tex
+  ✓ Métadonnées ajoutées
+  ✓ Fichier YAML créé
+  ✓ Prêt pour pyUPSTIlatex v2
+
+Préparation de CI02-dynamique.tex
+  ✓ Métadonnées ajoutées
+  ✓ Fichier YAML créé
+  ✓ Prêt pour pyUPSTIlatex v2
+
+Préparation de CI03-energetique.tex
+  ✓ Métadonnées ajoutées
+  ✓ Fichier YAML créé (compilation désactivée)
+  ✓ Prêt pour pyUPSTIlatex v2
+
+───────────────────────────────────────────────────────────
+✓ Opération terminée
+───────────────────────────────────────────────────────────
+```
+
+### Quand utiliser cette commande ?
+
+- Migration depuis une ancienne version d'UPSTI_Document
+- Préparation d'un nouveau dossier de documents
+- Ajout de métadonnées standardisées à des documents existants
+
+---
+
+## Exemples de workflows
+
+### Workflow 1 : Création et compilation d'un nouveau document
+
+```bash
+# 1. Créer un nouveau document .tex (avec votre éditeur)
+# 2. Vérifier les informations
+pyUPSTIlatex infos TD/TD05-nouveau.tex
+
+# 3. Compiler le document
+pyUPSTIlatex compile TD/TD05-nouveau.tex
+```
+
+### Workflow 2 : Compilation par lot d'un semestre
+
+```bash
+# 1. Lister les documents qui seront compilés
+pyUPSTIlatex liste-fichiers --compilability compilable cours/semestre2/
+
+# 2. Compiler tous les documents (avec confirmation)
+pyUPSTIlatex compile cours/semestre2/
+
+# 3. Consulter le log si nécessaire
+pyUPSTIlatex -L compilation-s2.log compile cours/semestre2/
+```
+
+### Workflow 3 : Création d'un poly de TD
+
+```bash
+# 1. Générer le fichier YAML
+pyUPSTIlatex poly TD/mecanique/
+
+# 2. Éditer le fichier poly.yaml (optionnel)
+nano TD/mecanique/_poly/poly.yaml
+
+# 3. Compiler le poly
+pyUPSTIlatex poly TD/mecanique/_poly/poly.yaml
+```
+
+### Workflow 4 : Migration de documents vers v2
+
+```bash
+# 1. Mettre à jour la configuration
+pyUPSTIlatex update-config
+
+# 2. Préparer le dossier de documents
+pyUPSTIlatex prepare anciens_cours/
+
+# 3. Vérifier les documents migrés
+pyUPSTIlatex liste-fichiers anciens_cours/
+
+# 4. Tester la compilation d'un document
+pyUPSTIlatex compile --dry-run anciens_cours/CI01.tex
+
+# 5. Compiler tous les documents migrés
+pyUPSTIlatex compile anciens_cours/
+```
+
+### Workflow 5 : Debugging et vérification
+
+```bash
+# 1. Vérifier la version d'un document problématique
+pyUPSTIlatex version TD/probleme.tex
+
+# 2. Afficher toutes les infos et erreurs
+pyUPSTIlatex infos TD/probleme.tex
+
+# 3. Tester la compilation en mode simulation
+pyUPSTIlatex compile --dry-run TD/probleme.tex
+
+# 4. Compiler en mode détaillé avec log
+pyUPSTIlatex -L debug.log compile TD/probleme.tex
+```
+
+### Workflow 6 : Maintenance régulière
+
+```bash
+# Lister tous les documents du workspace
+pyUPSTIlatex liste-fichiers
+
+# Vérifier les documents incompatibles
+pyUPSTIlatex liste-fichiers --filter-mode incompatible
+
+# Mettre à jour la configuration
+pyUPSTIlatex update-config
+
+# Compiler tous les documents modifiés (selon config)
+pyUPSTIlatex compile
+```
+
+---
+
+## Conseils et bonnes pratiques
+
+### 1. Utilisation des logs
+
+Pour les opérations longues ou par lot, utilisez toujours l'option `--log-file` :
+
+```bash
+pyUPSTIlatex -L compilation-$(date +%Y%m%d).log compile dossier/
+```
+
+### 2. Mode test (dry-run)
+
+Avant une compilation importante, testez avec `--dry-run` :
+
+```bash
+pyUPSTIlatex compile --dry-run --mode deep dossier/
+```
+
+### 3. Combinaison d'options
+
+Les options globales et spécifiques peuvent être combinées :
+
+```bash
+pyUPSTIlatex --no-verbose -L compile.log compile --mode deep --dry-run dossier/
+```
+
+### 4. Filtrage intelligent
+
+Utilisez les options de filtrage pour cibler précisément les fichiers :
+
+```bash
+# Seulement les fichiers compilables compatibles
+pyUPSTIlatex liste-fichiers \
+  --filter-mode compatible \
+  --compilability compilable \
+  dossier/
+```
+
+### 5. Automatisation
+
+Créez des scripts shell pour automatiser les tâches répétitives :
+
+**Exemple (bash/zsh) :**
+
+```bash
+#!/bin/bash
+# Script de compilation hebdomadaire
+
+DATE=$(date +%Y%m%d)
+LOG_FILE="logs/compile-$DATE.log"
+
+echo "Mise à jour de la configuration..."
+pyUPSTIlatex update-config
+
+echo "Compilation des documents..."
+pyUPSTIlatex -L "$LOG_FILE" compile --mode normal ~/Documents/Cours/
+
+echo "Compilation terminée. Log : $LOG_FILE"
+```
+
+**Exemple (PowerShell) :**
+
+```powershell
+# Script de compilation hebdomadaire
+
+$Date = Get-Date -Format "yyyyMMdd"
+$LogFile = "logs\compile-$Date.log"
+
+Write-Host "Mise à jour de la configuration..."
+pyUPSTIlatex update-config
+
+Write-Host "Compilation des documents..."
+pyUPSTIlatex -L $LogFile compile --mode normal C:\Users\Moi\Documents\Cours\
+
+Write-Host "Compilation terminée. Log : $LogFile"
+```
+
+---
+
+## Notes techniques
+
+### Codes de sortie
+
+Les commandes retournent un code de sortie selon le résultat :
+
+- `0` : Succès
+- `1` : Erreur ou échec
+
+Utile pour les scripts d'automatisation :
+
+```bash
+if pyUPSTIlatex compile document.tex; then
+    echo "Succès !"
+else
+    echo "Échec de la compilation"
+fi
+```
+
+### Gestion des chemins
+
+- Les chemins relatifs sont supportés
+- Les chemins absolus sont recommandés pour les scripts
+- Sur Windows, utilisez `/` ou `\\` dans les chemins
+- Les espaces dans les chemins doivent être entourés de guillemets
+
+```bash
+# Windows
+pyUPSTIlatex compile "C:\Mes Documents\Cours\TD01.tex"
+
+# macOS/Linux
+pyUPSTIlatex compile "/home/user/Documents/Cours/TD01.tex"
+```
+
+### Variables d'environnement
+
+pyUPSTIlatex utilise les variables du fichier `.env` :
+
+- Secrets FTP
+- Configuration personnalisée
+- Chemins par défaut
+
+---
+
+## Dépannage
+
+### La commande n'est pas reconnue
+
+**Symptôme :** `pyUPSTIlatex: command not found`
+
+**Solutions :**
+
+1. Vérifier que l'environnement virtuel est activé
+2. Réinstaller : `pip install -e .`
+3. Utiliser le chemin complet : `python -m pyupstilatex.cli`
+
+### Erreur "Permission denied"
+
+**Symptôme :** Erreur de permission lors de la lecture/écriture de fichiers
+
+**Solutions :**
+
+1. Vérifier les permissions des fichiers : `chmod +r fichier.tex`
+2. Vérifier que les fichiers ne sont pas ouverts dans un autre programme
+3. Sur Windows : exécuter en tant qu'administrateur
+
+### Les options ne sont pas reconnues
+
+**Symptôme :** `Error: no such option: --mode`
+
+**Solutions :**
+
+1. Vérifier l'ordre : options globales **avant** la commande
+2. Vérifier l'orthographe des options
+3. Utiliser `pyUPSTIlatex COMMANDE --help` pour voir les options disponibles
+
+### La compilation échoue
+
+**Symptôme :** Erreur lors de la compilation LaTeX
+
+**Solutions :**
+
+1. Vérifier les infos du document : `pyUPSTIlatex infos fichier.tex`
+2. Tester en mode simulation : `pyUPSTIlatex compile --dry-run fichier.tex`
+3. Vérifier les packages LaTeX installés
+4. Consulter les logs de compilation
+
+---
+
+## Ressources
+
+- [Wiki GitHub](https://github.com/ebigeard/pyUPSTIlatex/wiki)
+- [Guide d'installation](https://github.com/ebigeard/pyUPSTIlatex/wiki/Guide-d'installation-détaillé)
+- [Configuration](https://github.com/ebigeard/pyUPSTIlatex/wiki/Configuration-et-personnalisation)
+- [GitHub Issues](https://github.com/ebigeard/pyUPSTIlatex/issues)
+- [GitHub Discussions](https://github.com/ebigeard/pyUPSTIlatex/discussions)
+
+---
+
+**Dernière mise à jour** : Février 2026  
+**Version du guide** : 2.0.0
