@@ -32,7 +32,9 @@ L'objectif de ce projet est donc de faciliter cette gestion, en essayant d'attei
 
 ## Idée générale
 
-Image
+L'idée est de créer une surcouche python qui n'empêchera pas la gestion classique et manuelle des documents. Ainsi, n'importe qui utilisant les packages `upsti-latex`ou `UPSTI_Document` pourra utiliser **pyUPSITlatex** s'il le souhaite.
+
+
 
 # Structure du projet
 
