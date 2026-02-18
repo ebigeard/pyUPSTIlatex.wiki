@@ -261,10 +261,10 @@ L'environnement virtuel doit être créé **à l'intérieur** du dossier du proj
 ├── 📁 venv/                        # Environnement virtuel (à créer)
 │   ├── 📁 Scripts/ (Windows)       # ou bin/ (macOS/Linux)
 │   ├── 📁 Lib/
-│   └── 📄 pyvenv.cfg
+│   └── pyvenv.cfg
 ├── 📁 pyupstilatex/                # Code source du package
-│   ├── 📄 __init__.py
-│   ├── 📄 cli.py
+│   ├── __init__.py
+│   ├── cli.py
 │   └── ...
 ├── 📁 custom/                      # Configuration personnalisée
 │   ├── config.toml.template
@@ -272,8 +272,8 @@ L'environnement virtuel doit être créé **à l'intérieur** du dossier du proj
 │   └── ...
 ├── 📁 templates/
 ├── 📁 tests/
-├── 📄 pyproject.toml
-├── 📄 README.md
+├── pyproject.toml
+├── README.md
 └── ...
 ```
 
