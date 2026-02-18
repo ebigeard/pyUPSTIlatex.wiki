@@ -1,3 +1,39 @@
+# Pré-requis
+
+Vous pouvez facilement utiliser **pyUPSTIlatex** avec vos documents préexistant s'ils utilisent les packages `UPSTI_Document`. 
+
+Dans le cas contraire, cela risque de vous demander un peu de travail...
+
+**Avant de passer à la suite, je vous conseille de faire une sauvegarde de vos documents.**
+
+# Adaptation des documents existant à **pyUPSTIlatex**
+
+## Mise en place et configuration de l'environnement **pyUPSTIlatex**
+
+Installer et configurer pyUPSTIlatex (voir la documentation [ici](https://github.com/ebigeard/pyUPSTIlatex/wiki/Guide-d'installation-détaillé)).
+
+## Préparation des dossiers
+
+Je vous conseille de regrouper vos documents dans des dossiers par thématique.
+
+Ensuite, pour chaque dossier, il faut exécuter la commande :
+
+```bash
+pyUPSTIlatex prepare cours/mecanique/
+```
+
+(voir la documentation [ici](https://github.com/ebigeard/pyUPSTIlatex/wiki/Commandes-CLI#commande-prepare))
+
+## Compilation
+
+Compiler ensuite tous les fichiers du dossier ainsi préparé :
+
+```bash
+pyUPSTIlatex compile cours/mecanique/ --mode deep
+```
+
+et voila !
+
 # Intégration à Windows
 
 ## Commandes Windows
