@@ -16,15 +16,15 @@ L'objectif de ce projet est donc de faciliter cette gestion, en essayant d'attei
 ### Maintenir les fichiers
 
 - Adapter les documents rapidement en cas de mutation/changement de classe/filière
-- Disposer d'un système de versionning des documents
+- Disposer d'un système de versionnage des documents
 - Permettre l'utilisation de scripts pour modifier les documents par lot
 
-### Gestion des fichiers
+### Organiser et gérer les fichiers
 
 - Gérer automatiquement le nommage des fichiers en fonction de leur contenu
 - Gérer automatiquement l'arborescence des fichiers
 
-### Partage des documents
+### Partager les documents
 
 - Utiliser des packages LaTeX standardisés pour faciliter l'échange de documents LaTeX entre collègues
 - Dissocier le contenu de la mise en forme (template) des documents pour faciliter l'adaptation à des templates personnels
