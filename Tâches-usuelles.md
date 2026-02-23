@@ -23,13 +23,13 @@ La compilation d'un document LaTeX génère automatiquement les différentes ver
 #### Compilation normale
 
 ```bash
-pyUPSTIlatex compile chemin/vers/document.tex
+pyupstilatex compile chemin/vers/document.tex
 ```
 
 **Exemple :**
 
 ```bash
-pyUPSTIlatex compile TD/TD01-cinematique.tex
+pyupstilatex compile TD/TD01-cinematique.tex
 ```
 
 #### Compilation rapide (quick)
@@ -37,7 +37,7 @@ pyUPSTIlatex compile TD/TD01-cinematique.tex
 Pour une compilation rapide (une seule passe LaTeX) :
 
 ```bash
-pyUPSTIlatex compile --mode quick TD/TD01-cinematique.tex
+pyupstilatex compile --mode quick TD/TD01-cinematique.tex
 ```
 
 #### Compilation complète (deep)
@@ -45,7 +45,7 @@ pyUPSTIlatex compile --mode quick TD/TD01-cinematique.tex
 Pour une compilation complète avec régénération totale :
 
 ```bash
-pyUPSTIlatex compile --mode deep TD/TD01-cinematique.tex
+pyupstilatex compile --mode deep TD/TD01-cinematique.tex
 ```
 
 #### Mode simulation (dry-run)
@@ -53,7 +53,7 @@ pyUPSTIlatex compile --mode deep TD/TD01-cinematique.tex
 Pour tester sans exécuter réellement la compilation :
 
 ```bash
-pyUPSTIlatex compile --dry-run TD/TD01-cinematique.tex
+pyupstilatex compile --dry-run TD/TD01-cinematique.tex
 ```
 
 ### Méthode 2 : Via le menu contextuel Windows (SendTo)
@@ -118,23 +118,23 @@ La compilation par lot permet de traiter automatiquement tous les documents comp
 #### Compilation normale
 
 ```bash
-pyUPSTIlatex compile chemin/vers/dossier/
+pyupstilatex compile chemin/vers/dossier/
 ```
 
 **Exemple :**
 
 ```bash
-pyUPSTIlatex compile TD/semestre1/
+pyupstilatex compile TD/semestre1/
 ```
 
 #### Avec options
 
 ```bash
 # Compilation rapide de tous les documents
-pyUPSTIlatex compile --mode quick cours/mecanique/
+pyupstilatex compile --mode quick cours/mecanique/
 
 # Compilation complète avec log
-pyUPSTIlatex -L compilation.log compile --mode deep TD/
+pyupstilatex -L compilation.log compile --mode deep TD/
 ```
 
 ### Méthode 2 : Via le menu contextuel Windows (SendTo)
@@ -201,7 +201,7 @@ Compilation terminée :
 
 - **Durée** : La compilation par lot peut être très longue (plusieurs minutes selon le nombre de fichiers)
 - **Logs** : Utilisez toujours l'option `--log-file` pour garder une trace
-- **Test préalable** : Listez d'abord les fichiers avec `pyUPSTIlatex liste-fichiers dossier/`
+- **Test préalable** : Listez d'abord les fichiers avec `pyupstilatex liste-fichiers dossier/`
 - **Simulation** : Testez avec `--dry-run` avant la vraie compilation
 
 ---
@@ -250,20 +250,20 @@ Cette étape scan le dossier et crée un fichier `poly.yaml` avec la liste des d
 #### Méthode 1a : En ligne de commande
 
 ```bash
-pyUPSTIlatex poly chemin/vers/dossier/
+pyupstilatex poly chemin/vers/dossier/
 ```
 
 **Exemples :**
 
 ```bash
 # Créer un poly de TD (type par défaut)
-pyUPSTIlatex poly TD/mecanique/
+pyupstilatex poly TD/mecanique/
 
 # Créer un poly de colles
-pyUPSTIlatex poly --type colle colles/semestre1/
+pyupstilatex poly --type colle colles/semestre1/
 
 # Créer un poly de TP
-pyUPSTIlatex poly --type tp TP/automatisme/
+pyupstilatex poly --type tp TP/automatisme/
 ```
 
 #### Méthode 1b : Via le menu contextuel Windows
@@ -285,7 +285,7 @@ CRÉATION DU FICHIER YAML à partir de TD/mecanique/
 Prochaine étape :
   1. Éditer le fichier poly.yaml si nécessaire
   2. Compiler le poly avec :
-     pyUPSTIlatex poly TD/mecanique/_poly/poly.yaml
+     pyupstilatex poly TD/mecanique/_poly/poly.yaml
 
 ───────────────────────────────────────────────────────────
 ```
@@ -374,13 +374,13 @@ Une fois le fichier `poly.yaml` vérifié/modifié, on peut compiler le poly.
 #### Méthode 3a : En ligne de commande
 
 ```bash
-pyUPSTIlatex poly chemin/vers/_poly/poly.yaml
+pyupstilatex poly chemin/vers/_poly/poly.yaml
 ```
 
 **Exemple :**
 
 ```bash
-pyUPSTIlatex poly TD/mecanique/_poly/poly.yaml
+pyupstilatex poly TD/mecanique/_poly/poly.yaml
 ```
 
 #### Méthode 3b : Via le menu contextuel Windows
@@ -449,13 +449,13 @@ TD/mecanique/
 
 ```bash
 # 1. Générer le fichier YAML
-pyUPSTIlatex poly TD/mecanique/
+pyupstilatex poly TD/mecanique/
 
 # 2. Éditer le fichier YAML (optionnel)
 code TD/mecanique/_poly/poly.yaml
 
 # 3. Compiler le poly
-pyUPSTIlatex poly TD/mecanique/_poly/poly.yaml
+pyupstilatex poly TD/mecanique/_poly/poly.yaml
 ```
 
 ### Conseils
@@ -475,13 +475,13 @@ Pour afficher toutes les métadonnées d'un document (version, titre, auteur, cl
 ### En ligne de commande
 
 ```bash
-pyUPSTIlatex infos chemin/vers/document.tex
+pyupstilatex infos chemin/vers/document.tex
 ```
 
 **Exemple :**
 
 ```bash
-pyUPSTIlatex infos TD/TD01-cinematique.tex
+pyupstilatex infos TD/TD01-cinematique.tex
 ```
 
 ### Via le menu contextuel Windows
@@ -533,20 +533,20 @@ Pour afficher la liste de tous les documents compatibles dans un dossier.
 ### En ligne de commande
 
 ```bash
-pyUPSTIlatex liste-fichiers chemin/vers/dossier/
+pyupstilatex liste-fichiers chemin/vers/dossier/
 ```
 
 **Exemples :**
 
 ```bash
 # Lister tous les documents compatibles
-pyUPSTIlatex liste-fichiers TD/
+pyupstilatex liste-fichiers TD/
 
 # Lister seulement les documents compilables
-pyUPSTIlatex liste-fichiers --compilability compilable TD/
+pyupstilatex liste-fichiers --compilability compilable TD/
 
 # Lister avec chemins complets
-pyUPSTIlatex liste-fichiers --show-full-path cours/
+pyupstilatex liste-fichiers --show-full-path cours/
 ```
 
 ### Sortie
@@ -580,7 +580,7 @@ Pour télécharger la dernière version du fichier `pyUPSTIlatex.json` contenant
 ### En ligne de commande
 
 ```bash
-pyUPSTIlatex update-config
+pyupstilatex update-config
 ```
 
 ### Sortie
@@ -684,10 +684,10 @@ Puis appuyez sur `Ctrl + Shift + B` pour compiler le fichier actif.
 Ajouter dans `~/.bashrc` ou `~/.zshrc` :
 
 ```bash
-alias puc='pyUPSTIlatex compile'
-alias pui='pyUPSTIlatex infos'
-alias pul='pyUPSTIlatex liste-fichiers'
-alias pup='pyUPSTIlatex poly'
+alias puc='pyupstilatex compile'
+alias pui='pyupstilatex infos'
+alias pul='pyupstilatex liste-fichiers'
+alias pup='pyupstilatex poly'
 ```
 
 Utilisation :
@@ -704,10 +704,10 @@ pup dossier/              # Créer poly
 Ajouter dans votre profil PowerShell (`$PROFILE`) :
 
 ```powershell
-function puc { pyUPSTIlatex compile $args }
-function pui { pyUPSTIlatex infos $args }
-function pul { pyUPSTIlatex liste-fichiers $args }
-function pup { pyUPSTIlatex poly $args }
+function puc { pyupstilatex compile $args }
+function pui { pyupstilatex infos $args }
+function pul { pyupstilatex liste-fichiers $args }
+function pup { pyupstilatex poly $args }
 ```
 
 ### 5. Scripts batch pour tâches répétitives
@@ -724,17 +724,17 @@ echo ========================================
 
 REM Mettre à jour la config
 echo Mise à jour de la configuration...
-pyUPSTIlatex update-config
+pyupstilatex update-config
 
 REM Compiler le dossier cours
 echo.
 echo Compilation du dossier Cours...
-pyUPSTIlatex -L logs\compile-cours-%date:~-4,4%%date:~-7,2%%date:~-10,2%.log compile C:\Documents\Cours\
+pyupstilatex -L logs\compile-cours-%date:~-4,4%%date:~-7,2%%date:~-10,2%.log compile C:\Documents\Cours\
 
 REM Compiler le dossier TD
 echo.
 echo Compilation du dossier TD...
-pyUPSTIlatex -L logs\compile-td-%date:~-4,4%%date:~-7,2%%date:~-10,2%.log compile C:\Documents\TD\
+pyupstilatex -L logs\compile-td-%date:~-4,4%%date:~-7,2%%date:~-10,2%.log compile C:\Documents\TD\
 
 echo.
 echo ========================================
@@ -755,7 +755,7 @@ set ANNEE=%date:~-4,4%
 echo Création du poly TD du mois %MOIS%/%ANNEE%
 
 REM Générer le YAML
-pyUPSTIlatex poly C:\Documents\TD\Mois-%MOIS%\
+pyupstilatex poly C:\Documents\TD\Mois-%MOIS%\
 
 echo.
 echo YAML créé. Vérifiez et modifiez si nécessaire:
@@ -764,7 +764,7 @@ echo.
 pause
 
 REM Compiler le poly
-pyUPSTIlatex poly C:\Documents\TD\Mois-%MOIS%\_poly\poly.yaml
+pyupstilatex poly C:\Documents\TD\Mois-%MOIS%\_poly\poly.yaml
 
 echo Poly créé !
 pause
@@ -776,10 +776,10 @@ Toujours utiliser les logs pour les opérations importantes :
 
 ```bash
 # Avec horodatage
-pyUPSTIlatex -L "logs/compile-$(date +%Y%m%d-%H%M%S).log" compile dossier/
+pyupstilatex -L "logs/compile-$(date +%Y%m%d-%H%M%S).log" compile dossier/
 
 # Log unique par jour
-pyUPSTIlatex -L "logs/compile-$(date +%Y%m%d).log" compile dossier/
+pyupstilatex -L "logs/compile-$(date +%Y%m%d).log" compile dossier/
 ```
 
 ### 7. Compilation conditionnelle
@@ -788,7 +788,7 @@ Pour compiler uniquement certains types de documents :
 
 ```bash
 # Seulement les documents compilables
-pyUPSTIlatex liste-fichiers --compilability compilable dossier/ > liste.txt
+pyupstilatex liste-fichiers --compilability compilable dossier/ > liste.txt
 
 # Lire la liste et compiler un par un
 # (à automatiser avec un script si besoin)
@@ -800,16 +800,16 @@ Workflow recommandé pour éviter les surprises :
 
 ```bash
 # 1. Lister ce qui sera compilé
-pyUPSTIlatex liste-fichiers dossier/
+pyupstilatex liste-fichiers dossier/
 
 # 2. Vérifier un document suspect
-pyUPSTIlatex infos dossier/document-suspect.tex
+pyupstilatex infos dossier/document-suspect.tex
 
 # 3. Tester en simulation
-pyUPSTIlatex compile --dry-run dossier/
+pyupstilatex compile --dry-run dossier/
 
 # 4. Compiler réellement
-pyUPSTIlatex compile dossier/
+pyupstilatex compile dossier/
 ```
 
 ---
@@ -818,14 +818,14 @@ pyUPSTIlatex compile dossier/
 
 | Tâche                | Commande                                    |
 | -------------------- | ------------------------------------------- |
-| Compiler un document | `pyUPSTIlatex compile document.tex`         |
-| Compiler un dossier  | `pyUPSTIlatex compile dossier/`             |
-| Créer poly (étape 1) | `pyUPSTIlatex poly dossier/`                |
-| Créer poly (étape 2) | `pyUPSTIlatex poly dossier/_poly/poly.yaml` |
-| Afficher les infos   | `pyUPSTIlatex infos document.tex`           |
-| Lister les documents | `pyUPSTIlatex liste-fichiers dossier/`      |
-| Mettre à jour config | `pyUPSTIlatex update-config`                |
-| Aide                 | `pyUPSTIlatex --help`                       |
+| Compiler un document | `pyupstilatex compile document.tex`         |
+| Compiler un dossier  | `pyupstilatex compile dossier/`             |
+| Créer poly (étape 1) | `pyupstilatex poly dossier/`                |
+| Créer poly (étape 2) | `pyupstilatex poly dossier/_poly/poly.yaml` |
+| Afficher les infos   | `pyupstilatex infos document.tex`           |
+| Lister les documents | `pyupstilatex liste-fichiers dossier/`      |
+| Mettre à jour config | `pyupstilatex update-config`                |
+| Aide                 | `pyupstilatex --help`                       |
 
 ---
 
