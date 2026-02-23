@@ -19,7 +19,7 @@ Je vous conseille de regrouper vos documents dans des dossiers par thématique.
 Ensuite, pour chaque dossier, il faut exécuter la commande :
 
 ```bash
-pyUPSTIlatex prepare cours/mecanique/
+pyupstilatex prepare cours/mecanique/
 ```
 
 (voir la documentation [ici](https://github.com/ebigeard/pyUPSTIlatex/wiki/Commandes-CLI#commande-prepare))
@@ -29,7 +29,7 @@ pyUPSTIlatex prepare cours/mecanique/
 Compiler ensuite tous les fichiers du dossier ainsi préparé :
 
 ```bash
-pyUPSTIlatex compile cours/mecanique/ --mode deep
+pyupstilatex compile cours/mecanique/ --mode deep
 ```
 
 et voila !
