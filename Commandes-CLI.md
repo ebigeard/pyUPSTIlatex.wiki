@@ -48,8 +48,8 @@ Enregistre les messages dans un fichier de log.
 **Syntaxe :**
 
 ```bash
-pyupstilatex --log-file CHEMIN_FICHIER COMMANDE [...]
-pyupstilatex -L CHEMIN_FICHIER COMMANDE [...]
+pyupstilatex --log-file CHEMIN_FICHIER_LOG COMMANDE [...]
+pyupstilatex -L CHEMIN_FICHIER_LOG COMMANDE [...]
 ```
 
 **Exemple :**
@@ -113,15 +113,13 @@ La commande affiche :
 **Exemple de sortie :**
 
 ```
-═══════════════════════════════════════════════════════════
+════════════════════════════════════════════════════════════════════════════════════════
 VERSION : CI01-cinematique.tex
-═══════════════════════════════════════════════════════════
-
-✓ Version correctement détectée
-  pyUPSTIlatex : v2.0
-  latex : UPSTI_Document
-
-───────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════
+  OK : Version correctement détectée
+    ├─ pyUPSTIlatex : v1
+    └─ latex : UPSTI_Document
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 ---
@@ -172,31 +170,32 @@ La commande affiche :
 **Exemple de sortie :**
 
 ```
-═══════════════════════════════════════════════════════════
+════════════════════════════════════════════════════════════════════════════════════════
 INFOS : TD01-cinematique.tex
-═══════════════════════════════════════════════════════════
-
-Version
-  pyUPSTIlatex : v2.0
-  latex : UPSTI_Document
-
-───────────────────────────────────────────────────────────
-
-       titre => TD01 - Cinématique du point
-      auteur => Emmanuel Bigeard
-      classe => PT
-     matiere => S2I
-    chapitre => Mécanique
-      numero => 01
-     version => 1.2
-        date => 2026-02-18
-       duree => 2h
-
-───────────────────────────────────────────────────────────
-
-=> valeur définie, => valeur déduite, => valeur par défaut
-=> WARNING, => ERROR, => INFO
-───────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════
+  Version
+    ├─ pyUPSTIlatex : v1
+    └─ latex : UPSTI_Document
+────────────────────────────────────────────────────────────────────────────────────────
+                   id => EB1506861789
+              Version => 1.4
+              Matière => S2I
+             Variante => Lycée Jean Zay
+     Type de document => Travaux Dirigés
+               Classe => PT
+          Thématiques => ['Cinématique']
+    Titre du document => Cinématique
+  Titre de l'activité => Appontage sur le Charles de Gaulle
+               Auteur => Emmanuel BIGEARD
+              Filière => PTSI-PT
+            Programme => 2021
+          Compétences => {'PTSI-PT': {'2021': ['C1-05', 'C2-08', 'C2-09']}}
+────────────────────────────────────────────────────────────────────────────────────────
+  INFO : Métadonnées overridées depuis le fichier de paramètres (Métadonnée(s) changée(s) : thematiques)
+════════════════════════════════════════════════════════════════════════════════════════
+  => valeur définie dans le fichier tex, => valeur déduite, => valeur par défaut
+  => WARNING, => ERROR, => INFO
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 ---
