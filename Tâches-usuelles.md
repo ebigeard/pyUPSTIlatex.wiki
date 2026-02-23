@@ -647,68 +647,7 @@ Une fois les fichiers `.cmd` dans SendTo :
 3. `E` pour "Envoyer vers"
 4. Choisir le raccourci pyUPSTIlatex
 
-### 3. Compilation rapide depuis VS Code
 
-Si vous utilisez VS Code, créez une tâche personnalisée :
-
-**`.vscode/tasks.json` :**
-
-```json
-{
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "pyUPSTIlatex - Compiler",
-      "type": "shell",
-      "command": "pyUPSTIlatex",
-      "args": ["compile", "${file}"],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "new"
-      }
-    }
-  ]
-}
-```
-
-Puis appuyez sur `Ctrl + Shift + B` pour compiler le fichier actif.
-
-### 4. Aliases shell pour aller plus vite
-
-#### Bash/Zsh (Linux/macOS)
-
-Ajouter dans `~/.bashrc` ou `~/.zshrc` :
-
-```bash
-alias puc='pyupstilatex compile'
-alias pui='pyupstilatex infos'
-alias pul='pyupstilatex liste-fichiers'
-alias pup='pyupstilatex poly'
-```
-
-Utilisation :
-
-```bash
-puc document.tex          # Compiler
-pui document.tex          # Infos
-pul dossier/              # Lister
-pup dossier/              # Créer poly
-```
-
-#### PowerShell (Windows)
-
-Ajouter dans votre profil PowerShell (`$PROFILE`) :
-
-```powershell
-function puc { pyupstilatex compile $args }
-function pui { pyupstilatex infos $args }
-function pul { pyupstilatex liste-fichiers $args }
-function pup { pyupstilatex poly $args }
-```
 
 ### 5. Scripts batch pour tâches répétitives
 
