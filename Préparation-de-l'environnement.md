@@ -83,8 +83,10 @@ Pour ajouter une commande au menu, copiez simplement le fichier `.cmd` dans ce d
 
 Le fichier `@parametres.pyUPSTIlatex.yaml` peut être copié dans le même dossier que un fichier `.tex` qui utilise `UPSTI_Document` ou `upsti-latex`. Cela permet :
 
-- de surcharger les métadonnées du document, et
-- de préciser les paramètres de compilation pour ce fichier uniquement.
+1. de surcharger les métadonnées du document,
+2. de préciser les paramètres de compilation pour ce fichier uniquement.
+
+> **Note**: le fichier est automatiquement créé quand on exécute `pyupstilatex prepare ...`
 
 Exemples de copie :
 
