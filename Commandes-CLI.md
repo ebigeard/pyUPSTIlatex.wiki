@@ -750,20 +750,17 @@ pyupstilatex -L update.log update-config
 **Si le fichier n'existe pas :**
 
 ```
-═══════════════════════════════════════════════════════════
+════════════════════════════════════════════════════════════════════════════════════════
 MISE À JOUR du fichier de configuration : pyUPSTIlatex.json
-═══════════════════════════════════════════════════════════
-
-Vérification de la version du fichier pyUPSTIlatex.json...
-  ⚠ Le fichier de configuration n'existe pas
-
-Récupération de la configuration depuis https://s2i.bigeard.me
-  ✓ Version distante récupérée : 2.0.5 (2026-02-15)
-
-Écriture du fichier pyUPSTIlatex.json...
-  ✓ Fichier pyUPSTIlatex.json créé avec succès.
-
-───────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════
+  Vérification de la version du fichier pyUPSTIlatex.json, s'il existe...
+    └─ ! : Le fichier de configuration n'existe pas
+  Récupération de la configuration depuis https://s2i.bigeard.me
+    └─ ✓ : Version distante récupérée : 1.0.7 (23/02/2026)
+  Écriture du fichier pyUPSTIlatex.json...
+════════════════════════════════════════════════════════════════════════════════════════
+  OK : Fichier pyUPSTIlatex.json téléchargé avec succès : version 1.0.7
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 **Si le fichier est à jour :**
@@ -784,20 +781,17 @@ MISE À JOUR du fichier de configuration : pyUPSTIlatex.json
 **Si une mise à jour est disponible :**
 
 ```
-═══════════════════════════════════════════════════════════
+════════════════════════════════════════════════════════════════════════════════════════
 MISE À JOUR du fichier de configuration : pyUPSTIlatex.json
-═══════════════════════════════════════════════════════════
-
-Vérification de la version du fichier pyUPSTIlatex.json...
-  ✓ Version actuelle : 2.0.3 (2026-01-10)
-
-Récupération de la configuration depuis https://s2i.bigeard.me
-  ✓ Version distante récupérée : 2.0.5 (2026-02-15)
-
-Écriture du fichier pyUPSTIlatex.json...
-  ✓ Fichier pyUPSTIlatex.json mis à jour avec succès.
-
-───────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════
+  Vérification de la version du fichier pyUPSTIlatex.json, s'il existe...
+    └─ ✓ : Version actuelle : 1.0.7 (23/02/2026)
+  Récupération de la configuration depuis https://s2i.bigeard.me
+    └─ ✓ : Version distante récupérée : 1.0.8 (23/02/2026)
+  Écriture du fichier pyUPSTIlatex.json...
+════════════════════════════════════════════════════════════════════════════════════════
+  OK : Fichier pyUPSTIlatex.json mis à jour avec succès : version 1.0.8
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 ### Quand utiliser cette commande ?
