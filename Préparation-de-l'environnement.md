@@ -10,7 +10,7 @@ Dans le cas contraire, cela risque de vous demander un peu de travail...
 
 ## Mise en place et configuration de l'environnement **pyUPSTIlatex**
 
-Installer et configurer pyUPSTIlatex (voir la documentation [ici](https://github.com/ebigeard/pyUPSTIlatex/wiki/Guide-d'installation-détaillé)).
+Installer et configurer pyUPSTIlatex (voir le [wiki](https://github.com/ebigeard/pyUPSTIlatex/wiki/Guide-d'installation-détaillé)).
 
 ## Préparation des dossiers
 
