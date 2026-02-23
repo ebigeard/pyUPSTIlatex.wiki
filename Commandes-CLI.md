@@ -870,67 +870,58 @@ pyupstilatex -L preparation.log prepare TD/semestre1/
 ### Sortie interactive
 
 ```
-═══════════════════════════════════════════════════════════
-CONVERSION de cours/mecanique/ vers pyUPSTIlatex v2
-═══════════════════════════════════════════════════════════
-
+════════════════════════════════════════════════════════════════════════════════════════
+CONVERSION de C:\PT\Dynamique vers pyUPSTIlatex v2
+════════════════════════════════════════════════════════════════════════════════════════
+────────────────────────────────────────────────────────────────────────────────────────
 Recherche de tous les fichiers tex UPSTI_document à traiter
-───────────────────────────────────────────────────────────
-
- 1. CI01-cinematique.tex       │ v1.0 - UPSTI_Document
- 2. CI02-dynamique.tex          │ v1.0 - UPSTI_Document
- 3. CI03-energetique.tex        │ v1.5 - UPSTI_Document
- 4. ancien-cours-backup.tex     │ v1.0 - UPSTI_Document
-
-───────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────────────
+  1. [Dyn][CO]Dynamique.tex                            │ v1 - UPSTI_Document
+  2. [Dyn][FO]Formulaire_dynamique.tex                 │ v1 - UPSTI_Document
+  3. [Dyn][TD]Appontage.tex                            │ v1 - UPSTI_Document
+  4. [Dyn][TD]Arbre_de_navire.tex                      │ v1 - UPSTI_Document
+  5. [Dyn][TD]Bras_de_robot_a_muscles_artificiels.tex  │ v1 - UPSTI_Document
+  6. [Dyn][TD]Helicoptere.tex                          │ v1 - UPSTI_Document
+  7. [Dyn][TD]Indicateur_de_virage - TEC.tex           │ v1 - UPSTI_Document
+  8. [Dyn][TD]Indicateur_de_virage.tex                 │ v1 - UPSTI_Document
+  9. [Dyn][TD]Lecteur_de_DVD.tex                       │ v1 - UPSTI_Document
+────────────────────────────────────────────────────────────────────────────────────────
 Vos choix pour ces fichiers
-───────────────────────────────────────────────────────────
-
-Indiquer les numéros des fichiers qui devront être complètement
-ignorés, séparés par des virgules (ex: 2,5,7).
-Laisser vide pour traiter tous les fichiers.
-    > 4
-
-  ✓ Marqué pour ignorer : ancien-cours-backup.tex
-
-───────────────────────────────────────────────────────────
-
-Indiquer les numéros des fichiers qui ne devront pas être
-automatiquement compilés, séparés par des virgules (ex: 2,5,7).
-Laisser vide pour traiter tous les fichiers.
-    > 3
-
-  ✓ Marqué pour ne pas compiler : CI03-energetique.tex
-
-───────────────────────────────────────────────────────────
-
-Quelle doit être la thématique utilisée pour ces documents ?
-    > mecanique
-
-  ✓ Thématique sélectionnée : Mécanique (mecanique)
-
-───────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────────────
+  Indiquer les numéros des fichiers qui devront être complètement ignorés, séparés par des virgules (ex: 2,5,7). Laisser vide pour traiter tous les fichiers. 
+    >
+----------------------------------------------------------------------------------------
+  Indiquer les numéros des fichiers qui ne devront pas être automatiquement compilés, séparés par des virgules (ex: 2,5,7). Laisser vide pour traiter tous les fichiers.
+    > 7
+    └─ ✓ : Marqué pour ne pas compiler : [Dyn][TD]Indicateur_de_virage - TEC.tex
+----------------------------------------------------------------------------------------
+  Quelle doit être la thématique utilisée pour ces documents ?
+    > pfd
+    └─ ✓ : Thématique sélectionnée : Principe Fondamental de la Dynamique (pfd)
+────────────────────────────────────────────────────────────────────────────────────────
 Préparation des documents
-───────────────────────────────────────────────────────────
-
-Préparation de CI01-cinematique.tex
-  ✓ Métadonnées ajoutées
-  ✓ Fichier YAML créé
-  ✓ Prêt pour pyUPSTIlatex v2
-
-Préparation de CI02-dynamique.tex
-  ✓ Métadonnées ajoutées
-  ✓ Fichier YAML créé
-  ✓ Prêt pour pyUPSTIlatex v2
-
-Préparation de CI03-energetique.tex
-  ✓ Métadonnées ajoutées
-  ✓ Fichier YAML créé (compilation désactivée)
-  ✓ Prêt pour pyUPSTIlatex v2
-
-───────────────────────────────────────────────────────────
-✓ Opération terminée
-───────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────────────
+  Préparation de [Dyn][CO]Dynamique.tex
+    └─ ✓ : OK !
+  Préparation de [Dyn][FO]Formulaire_dynamique.tex
+    └─ ✓ : OK !
+  Préparation de [Dyn][TD]Appontage.tex
+    └─ ✓ : OK !
+  Préparation de [Dyn][TD]Arbre_de_navire.tex
+    └─ ✓ : OK !
+  Préparation de [Dyn][TD]Bras_de_robot_a_muscles_artificiels.tex
+    └─ ✓ : OK !
+  Préparation de [Dyn][TD]Helicoptere.tex
+    └─ ✓ : OK !
+  Préparation de [Dyn][TD]Indicateur_de_virage - TEC.tex
+    └─ ✓ : OK !
+  Préparation de [Dyn][TD]Indicateur_de_virage.tex
+    └─ ✓ : OK !
+  Préparation de [Dyn][TD]Lecteur_de_DVD.tex
+    └─ ✓ : OK !
+════════════════════════════════════════════════════════════════════════════════════════
+  OK : Opération terminée
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 ### Quand utiliser cette commande ?
