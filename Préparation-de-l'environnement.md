@@ -14,7 +14,7 @@ Installer et configurer pyUPSTIlatex (voir la documentation [ici](https://github
 
 ## Préparation des dossiers
 
-Je vous conseille de regrouper vos documents dans des dossiers par thématique.
+> **Note** : je vous conseille de regrouper vos documents dans des dossiers par thématique, comme l'indique l'exemple d'arborescence ci-dessous.
 
 ```text
 PT/
@@ -47,20 +47,20 @@ PT/
 etc.
 ```
 
-Ensuite, pour chaque dossier, il faut exécuter la commande :
+Ensuite, pour chaque dossier (chaque thématique), il faut exécuter la commande :
 
 ```bash
-pyupstilatex prepare cours/mecanique/
+pyupstilatex prepare PT/01-dynamique/
 ```
 
-(voir la documentation [ici](https://github.com/ebigeard/pyUPSTIlatex/wiki/Commandes-CLI#commande-prepare))
+> **Note** : en savoir plus en consultant le [wiki](https://github.com/ebigeard/pyUPSTIlatex/wiki/Commandes-CLI#commande-prepare))
 
 ## Compilation
 
 Compiler ensuite tous les fichiers du dossier ainsi préparé :
 
 ```bash
-pyupstilatex compile cours/mecanique/ --mode deep
+pyupstilatex compile PT/01-dynamique/ --mode deep
 ```
 
 et voila !
