@@ -86,7 +86,7 @@ Le fichier `@parametres.pyUPSTIlatex.yaml` peut être copié dans le même dossi
 1. de surcharger les métadonnées du document,
 2. de préciser les paramètres de compilation pour ce fichier uniquement.
 
-> **Note**: le fichier est automatiquement créé quand on exécute `pyupstilatex prepare ...`
+> **Note**: le fichier est automatiquement créé quand on exécute `pyupstilatex prepare DOSSIER`
 
 Exemples de copie :
 
