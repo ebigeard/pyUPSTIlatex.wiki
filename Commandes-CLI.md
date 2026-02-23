@@ -22,17 +22,17 @@ Ce guide détaille toutes les commandes disponibles dans **pyUPSTIlatex** avec l
 La syntaxe générale des commandes pyUPSTIlatex est :
 
 ```bash
-pyUPSTIlatex [OPTIONS_GLOBALES] COMMANDE [OPTIONS_COMMANDE] [ARGUMENTS]
+pyupstilatex [OPTIONS_GLOBALES] COMMANDE [OPTIONS_COMMANDE] [ARGUMENTS]
 ```
 
 Pour obtenir de l'aide :
 
 ```bash
 # Aide générale
-pyUPSTIlatex --help
+pyupstilatex --help
 
 # Aide sur une commande spécifique
-pyUPSTIlatex COMMANDE --help
+pyupstilatex COMMANDE --help
 ```
 
 ---
@@ -48,15 +48,15 @@ Enregistre les messages dans un fichier de log.
 **Syntaxe :**
 
 ```bash
-pyUPSTIlatex --log-file CHEMIN_FICHIER COMMANDE [...]
-pyUPSTIlatex -L CHEMIN_FICHIER COMMANDE [...]
+pyupstilatex --log-file CHEMIN_FICHIER COMMANDE [...]
+pyupstilatex -L CHEMIN_FICHIER COMMANDE [...]
 ```
 
 **Exemple :**
 
 ```bash
-pyUPSTIlatex --log-file ~/logs/compilation.log compile document.tex
-pyUPSTIlatex -L C:\Logs\ma_compilation.txt compile mon_dossier/
+pyupstilatex --log-file ~/logs/compilation.log compile document.tex
+pyupstilatex -L C:\Logs\ma_compilation.txt compile mon_dossier/
 ```
 
 ### `--no-verbose`
@@ -66,13 +66,13 @@ Désactive les messages d'information (mode silencieux, seules les erreurs sont 
 **Syntaxe :**
 
 ```bash
-pyUPSTIlatex --no-verbose COMMANDE [...]
+pyupstilatex --no-verbose COMMANDE [...]
 ```
 
 **Exemple :**
 
 ```bash
-pyUPSTIlatex --no-verbose compile dossier_cours/
+pyupstilatex --no-verbose compile dossier_cours/
 ```
 
 ---
@@ -84,7 +84,7 @@ Affiche la version du document (pyUPSTIlatex et LaTeX).
 ### Syntaxe
 
 ```bash
-pyUPSTIlatex version FICHIER
+pyupstilatex version FICHIER
 ```
 
 ### Arguments
@@ -97,10 +97,10 @@ pyUPSTIlatex version FICHIER
 
 ```bash
 # Afficher la version d'un document
-pyUPSTIlatex version cours/CI01-cinematique.tex
+pyupstilatex version cours/CI01-cinematique.tex
 
 # Avec log
-pyUPSTIlatex -L versions.log version TD/TD01.tex
+pyupstilatex -L versions.log version TD/TD01.tex
 ```
 
 ### Sortie
@@ -133,7 +133,7 @@ Affiche les informations complètes du document : version, métadonnées, et dé
 ### Syntaxe
 
 ```bash
-pyUPSTIlatex infos FICHIER
+pyupstilatex infos FICHIER
 ```
 
 ### Arguments
@@ -146,10 +146,10 @@ pyUPSTIlatex infos FICHIER
 
 ```bash
 # Afficher toutes les infos d'un document
-pyUPSTIlatex infos cours/CI02-dynamique.tex
+pyupstilatex infos cours/CI02-dynamique.tex
 
 # Mode silencieux
-pyUPSTIlatex --no-verbose infos document.tex
+pyupstilatex --no-verbose infos document.tex
 ```
 
 ### Sortie
@@ -208,7 +208,7 @@ Liste tous les fichiers LaTeX compatibles UPSTI_Document/upsti-latex dans un ou 
 ### Syntaxe
 
 ```bash
-pyUPSTIlatex liste-fichiers [OPTIONS] [DOSSIERS...]
+pyupstilatex liste-fichiers [OPTIONS] [DOSSIERS...]
 ```
 
 ### Arguments
@@ -228,13 +228,13 @@ Motifs d'exclusion au format glob (peut être répété).
 **Syntaxe :**
 
 ```bash
-pyUPSTIlatex liste-fichiers --exclude "MOTIF1" --exclude "MOTIF2" DOSSIER
+pyupstilatex liste-fichiers --exclude "MOTIF1" --exclude "MOTIF2" DOSSIER
 ```
 
 **Exemple :**
 
 ```bash
-pyUPSTIlatex liste-fichiers --exclude "*_old*" --exclude "*backup*" cours/
+pyupstilatex liste-fichiers --exclude "*_old*" --exclude "*backup*" cours/
 ```
 
 > Si absent, utilise `OS_TRAITEMENT_PAR_LOT_FICHIERS_A_EXCLURE` du fichier `.env`.
@@ -246,7 +246,7 @@ Affiche le chemin complet au lieu du chemin tronqué (par défaut limité à 88 
 **Exemple :**
 
 ```bash
-pyUPSTIlatex liste-fichiers --show-full-path cours/
+pyupstilatex liste-fichiers --show-full-path cours/
 ```
 
 #### `--filter-mode`
@@ -263,10 +263,10 @@ Mode de filtrage des fichiers selon leur compatibilité.
 
 ```bash
 # Lister seulement les fichiers incompatibles
-pyUPSTIlatex liste-fichiers --filter-mode incompatible cours/
+pyupstilatex liste-fichiers --filter-mode incompatible cours/
 
 # Lister tous les fichiers .tex
-pyUPSTIlatex liste-fichiers --filter-mode all cours/
+pyupstilatex liste-fichiers --filter-mode all cours/
 ```
 
 #### `--compilability`
@@ -283,23 +283,23 @@ Mode de filtrage selon la possibilité de compilation.
 
 ```bash
 # Lister seulement les fichiers compilables
-pyUPSTIlatex liste-fichiers --compilability compilable cours/
+pyupstilatex liste-fichiers --compilability compilable cours/
 ```
 
 ### Exemples
 
 ```bash
 # Lister les fichiers d'un dossier
-pyUPSTIlatex liste-fichiers cours/
+pyupstilatex liste-fichiers cours/
 
 # Lister les fichiers de plusieurs dossiers
-pyUPSTIlatex liste-fichiers cours/ TD/ TP/
+pyupstilatex liste-fichiers cours/ TD/ TP/
 
 # Utiliser la configuration (aucun argument)
-pyUPSTIlatex liste-fichiers
+pyupstilatex liste-fichiers
 
 # Combinaison d'options
-pyUPSTIlatex liste-fichiers \
+pyupstilatex liste-fichiers \
   --filter-mode compatible \
   --compilability compilable \
   --exclude "*_backup*" \
@@ -339,7 +339,7 @@ Compile un fichier `.tex` ou tous les fichiers compatibles d'un dossier.
 ### Syntaxe
 
 ```bash
-pyUPSTIlatex compile [OPTIONS] FICHIER_OU_DOSSIER
+pyupstilatex compile [OPTIONS] FICHIER_OU_DOSSIER
 ```
 
 ### Arguments
@@ -364,11 +364,11 @@ Mode de compilation.
 
 ```bash
 # Compilation rapide
-pyUPSTIlatex compile --mode quick document.tex
-pyUPSTIlatex compile -m quick document.tex
+pyupstilatex compile --mode quick document.tex
+pyupstilatex compile -m quick document.tex
 
 # Compilation complète
-pyUPSTIlatex compile --mode deep document.tex
+pyupstilatex compile --mode deep document.tex
 ```
 
 #### `--dry-run`
@@ -379,10 +379,10 @@ Mode test : affiche les actions sans les exécuter (simulation).
 
 ```bash
 # Simuler une compilation
-pyUPSTIlatex compile --dry-run document.tex
+pyupstilatex compile --dry-run document.tex
 
 # Simuler une compilation complète d'un dossier
-pyUPSTIlatex compile --mode deep --dry-run cours/
+pyupstilatex compile --mode deep --dry-run cours/
 ```
 
 ### Comportement
@@ -390,7 +390,7 @@ pyUPSTIlatex compile --mode deep --dry-run cours/
 #### Compilation d'un fichier unique
 
 ```bash
-pyUPSTIlatex compile document.tex
+pyupstilatex compile document.tex
 ```
 
 - Compile immédiatement le fichier
@@ -401,7 +401,7 @@ pyUPSTIlatex compile document.tex
 #### Compilation d'un dossier
 
 ```bash
-pyUPSTIlatex compile cours/
+pyupstilatex compile cours/
 ```
 
 1. Scan du dossier pour trouver les fichiers compatibles et compilables
@@ -416,19 +416,19 @@ pyUPSTIlatex compile cours/
 
 ```bash
 # Compiler un seul document
-pyUPSTIlatex compile TD/TD01.tex
+pyupstilatex compile TD/TD01.tex
 
 # Compiler tous les documents d'un dossier
-pyUPSTIlatex compile cours/
+pyupstilatex compile cours/
 
 # Compilation rapide d'un dossier
-pyUPSTIlatex compile -m quick TD/
+pyupstilatex compile -m quick TD/
 
 # Compilation complète avec simulation
-pyUPSTIlatex compile --mode deep --dry-run TP/
+pyupstilatex compile --mode deep --dry-run TP/
 
 # Compilation silencieuse avec log
-pyUPSTIlatex --no-verbose -L compilation.log compile cours/
+pyupstilatex --no-verbose -L compilation.log compile cours/
 ```
 
 ### Sortie
@@ -495,7 +495,7 @@ Crée un poly (recueil de TD/TP/Colles) à partir de plusieurs fichiers ou compi
 ### Syntaxe
 
 ```bash
-pyUPSTIlatex poly [OPTIONS] DOSSIER_OU_FICHIER_YAML
+pyupstilatex poly [OPTIONS] DOSSIER_OU_FICHIER_YAML
 ```
 
 ### Arguments
@@ -519,8 +519,8 @@ Type de poly à créer.
 **Exemple :**
 
 ```bash
-pyUPSTIlatex poly --type colle colles/semestre1/
-pyUPSTIlatex poly -t tp TP/mecanique/
+pyupstilatex poly --type colle colles/semestre1/
+pyupstilatex poly -t tp TP/mecanique/
 ```
 
 ### Comportement
@@ -532,7 +532,7 @@ La commande `poly` fonctionne en **deux étapes** :
 Lorsqu'on passe un **dossier** en argument :
 
 ```bash
-pyUPSTIlatex poly --type td TD/semestre1/
+pyupstilatex poly --type td TD/semestre1/
 ```
 
 1. Scan du dossier pour trouver les fichiers compatibles
@@ -555,7 +555,7 @@ TD/semestre1/
 Lorsqu'on passe le **fichier YAML** en argument :
 
 ```bash
-pyUPSTIlatex poly TD/semestre1/_poly/poly.yaml
+pyupstilatex poly TD/semestre1/_poly/poly.yaml
 ```
 
 1. Lecture du fichier YAML
@@ -591,17 +591,17 @@ documents:
 
 ```bash
 # Étape 1 : Créer le fichier YAML pour les TD
-pyUPSTIlatex poly TD/semestre1/
+pyupstilatex poly TD/semestre1/
 
 # Éditer le fichier généré si nécessaire
 # nano TD/semestre1/_poly/poly.yaml
 
 # Étape 2 : Compiler le poly
-pyUPSTIlatex poly TD/semestre1/_poly/poly.yaml
+pyupstilatex poly TD/semestre1/_poly/poly.yaml
 
 # Tout en une fois avec un type spécifique
-pyUPSTIlatex poly --type colle colles/S1/
-pyUPSTIlatex poly colles/S1/_poly/poly.yaml
+pyupstilatex poly --type colle colles/S1/
+pyupstilatex poly colles/S1/_poly/poly.yaml
 ```
 
 ### Sortie
@@ -619,7 +619,7 @@ CRÉATION DU FICHIER YAML à partir de TD/semestre1/
 Prochaine étape :
   1. Éditer le fichier poly.yaml si nécessaire
   2. Compiler le poly avec :
-     pyUPSTIlatex poly TD/semestre1/_poly/poly.yaml
+     pyupstilatex poly TD/semestre1/_poly/poly.yaml
 
 ───────────────────────────────────────────────────────────
 ```
@@ -652,7 +652,7 @@ Ce fichier contient les métadonnées de configuration (thématiques, chapitres,
 ### Syntaxe
 
 ```bash
-pyUPSTIlatex update-config
+pyupstilatex update-config
 ```
 
 ### Arguments
@@ -667,10 +667,10 @@ Aucune option spécifique.
 
 ```bash
 # Mettre à jour la configuration
-pyUPSTIlatex update-config
+pyupstilatex update-config
 
 # Avec log
-pyUPSTIlatex -L update.log update-config
+pyupstilatex -L update.log update-config
 ```
 
 ### Comportement
@@ -760,7 +760,7 @@ Cette commande est utile pour :
 ### Syntaxe
 
 ```bash
-pyUPSTIlatex prepare [OPTIONS] DOSSIER
+pyupstilatex prepare [OPTIONS] DOSSIER
 ```
 
 ### Arguments
@@ -782,8 +782,8 @@ Version cible pour la conversion.
 **Exemple :**
 
 ```bash
-pyUPSTIlatex prepare --version pyupstilatex_v2 anciens_cours/
-pyUPSTIlatex prepare -c pyupstilatex_v2 TD/
+pyupstilatex prepare --version pyupstilatex_v2 anciens_cours/
+pyupstilatex prepare -c pyupstilatex_v2 TD/
 ```
 
 ### Comportement
@@ -805,10 +805,10 @@ La commande fonctionne de manière **interactive** :
 
 ```bash
 # Préparer un dossier de cours
-pyUPSTIlatex prepare cours/mecanique/
+pyupstilatex prepare cours/mecanique/
 
 # Préparer avec log
-pyUPSTIlatex -L preparation.log prepare TD/semestre1/
+pyupstilatex -L preparation.log prepare TD/semestre1/
 ```
 
 ### Sortie interactive
@@ -892,87 +892,87 @@ Préparation de CI03-energetique.tex
 ```bash
 # 1. Créer un nouveau document .tex (avec votre éditeur)
 # 2. Vérifier les informations
-pyUPSTIlatex infos TD/TD05-nouveau.tex
+pyupstilatex infos TD/TD05-nouveau.tex
 
 # 3. Compiler le document
-pyUPSTIlatex compile TD/TD05-nouveau.tex
+pyupstilatex compile TD/TD05-nouveau.tex
 ```
 
 ### Workflow 2 : Compilation par lot d'un semestre
 
 ```bash
 # 1. Lister les documents qui seront compilés
-pyUPSTIlatex liste-fichiers --compilability compilable cours/semestre2/
+pyupstilatex liste-fichiers --compilability compilable cours/semestre2/
 
 # 2. Compiler tous les documents (avec confirmation)
-pyUPSTIlatex compile cours/semestre2/
+pyupstilatex compile cours/semestre2/
 
 # 3. Consulter le log si nécessaire
-pyUPSTIlatex -L compilation-s2.log compile cours/semestre2/
+pyupstilatex -L compilation-s2.log compile cours/semestre2/
 ```
 
 ### Workflow 3 : Création d'un poly de TD
 
 ```bash
 # 1. Générer le fichier YAML
-pyUPSTIlatex poly TD/mecanique/
+pyupstilatex poly TD/mecanique/
 
 # 2. Éditer le fichier poly.yaml (optionnel)
 nano TD/mecanique/_poly/poly.yaml
 
 # 3. Compiler le poly
-pyUPSTIlatex poly TD/mecanique/_poly/poly.yaml
+pyupstilatex poly TD/mecanique/_poly/poly.yaml
 ```
 
 ### Workflow 4 : Migration de documents vers v2
 
 ```bash
 # 1. Mettre à jour la configuration
-pyUPSTIlatex update-config
+pyupstilatex update-config
 
 # 2. Préparer le dossier de documents
-pyUPSTIlatex prepare anciens_cours/
+pyupstilatex prepare anciens_cours/
 
 # 3. Vérifier les documents migrés
-pyUPSTIlatex liste-fichiers anciens_cours/
+pyupstilatex liste-fichiers anciens_cours/
 
 # 4. Tester la compilation d'un document
-pyUPSTIlatex compile --dry-run anciens_cours/CI01.tex
+pyupstilatex compile --dry-run anciens_cours/CI01.tex
 
 # 5. Compiler tous les documents migrés
-pyUPSTIlatex compile anciens_cours/
+pyupstilatex compile anciens_cours/
 ```
 
 ### Workflow 5 : Debugging et vérification
 
 ```bash
 # 1. Vérifier la version d'un document problématique
-pyUPSTIlatex version TD/probleme.tex
+pyupstilatex version TD/probleme.tex
 
 # 2. Afficher toutes les infos et erreurs
-pyUPSTIlatex infos TD/probleme.tex
+pyupstilatex infos TD/probleme.tex
 
 # 3. Tester la compilation en mode simulation
-pyUPSTIlatex compile --dry-run TD/probleme.tex
+pyupstilatex compile --dry-run TD/probleme.tex
 
 # 4. Compiler en mode détaillé avec log
-pyUPSTIlatex -L debug.log compile TD/probleme.tex
+pyupstilatex -L debug.log compile TD/probleme.tex
 ```
 
 ### Workflow 6 : Maintenance régulière
 
 ```bash
 # Lister tous les documents du workspace
-pyUPSTIlatex liste-fichiers
+pyupstilatex liste-fichiers
 
 # Vérifier les documents incompatibles
-pyUPSTIlatex liste-fichiers --filter-mode incompatible
+pyupstilatex liste-fichiers --filter-mode incompatible
 
 # Mettre à jour la configuration
-pyUPSTIlatex update-config
+pyupstilatex update-config
 
 # Compiler tous les documents modifiés (selon config)
-pyUPSTIlatex compile
+pyupstilatex compile
 ```
 
 ---
@@ -984,7 +984,7 @@ pyUPSTIlatex compile
 Pour les opérations longues ou par lot, utilisez toujours l'option `--log-file` :
 
 ```bash
-pyUPSTIlatex -L compilation-$(date +%Y%m%d).log compile dossier/
+pyupstilatex -L compilation-$(date +%Y%m%d).log compile dossier/
 ```
 
 ### 2. Mode test (dry-run)
@@ -992,7 +992,7 @@ pyUPSTIlatex -L compilation-$(date +%Y%m%d).log compile dossier/
 Avant une compilation importante, testez avec `--dry-run` :
 
 ```bash
-pyUPSTIlatex compile --dry-run --mode deep dossier/
+pyupstilatex compile --dry-run --mode deep dossier/
 ```
 
 ### 3. Combinaison d'options
@@ -1000,7 +1000,7 @@ pyUPSTIlatex compile --dry-run --mode deep dossier/
 Les options globales et spécifiques peuvent être combinées :
 
 ```bash
-pyUPSTIlatex --no-verbose -L compile.log compile --mode deep --dry-run dossier/
+pyupstilatex --no-verbose -L compile.log compile --mode deep --dry-run dossier/
 ```
 
 ### 4. Filtrage intelligent
@@ -1009,7 +1009,7 @@ Utilisez les options de filtrage pour cibler précisément les fichiers :
 
 ```bash
 # Seulement les fichiers compilables compatibles
-pyUPSTIlatex liste-fichiers \
+pyupstilatex liste-fichiers \
   --filter-mode compatible \
   --compilability compilable \
   dossier/
@@ -1029,10 +1029,10 @@ DATE=$(date +%Y%m%d)
 LOG_FILE="logs/compile-$DATE.log"
 
 echo "Mise à jour de la configuration..."
-pyUPSTIlatex update-config
+pyupstilatex update-config
 
 echo "Compilation des documents..."
-pyUPSTIlatex -L "$LOG_FILE" compile --mode normal ~/Documents/Cours/
+pyupstilatex -L "$LOG_FILE" compile --mode normal ~/Documents/Cours/
 
 echo "Compilation terminée. Log : $LOG_FILE"
 ```
@@ -1046,10 +1046,10 @@ $Date = Get-Date -Format "yyyyMMdd"
 $LogFile = "logs\compile-$Date.log"
 
 Write-Host "Mise à jour de la configuration..."
-pyUPSTIlatex update-config
+pyupstilatex update-config
 
 Write-Host "Compilation des documents..."
-pyUPSTIlatex -L $LogFile compile --mode normal C:\Users\Moi\Documents\Cours\
+pyupstilatex -L $LogFile compile --mode normal C:\Users\Moi\Documents\Cours\
 
 Write-Host "Compilation terminée. Log : $LogFile"
 ```
@@ -1068,7 +1068,7 @@ Les commandes retournent un code de sortie selon le résultat :
 Utile pour les scripts d'automatisation :
 
 ```bash
-if pyUPSTIlatex compile document.tex; then
+if pyupstilatex compile document.tex; then
     echo "Succès !"
 else
     echo "Échec de la compilation"
@@ -1084,10 +1084,10 @@ fi
 
 ```bash
 # Windows
-pyUPSTIlatex compile "C:\Mes Documents\Cours\TD01.tex"
+pyupstilatex compile "C:\Mes Documents\Cours\TD01.tex"
 
 # macOS/Linux
-pyUPSTIlatex compile "/home/user/Documents/Cours/TD01.tex"
+pyupstilatex compile "/home/user/Documents/Cours/TD01.tex"
 ```
 
 ### Variables d'environnement
@@ -1104,7 +1104,7 @@ pyUPSTIlatex utilise les variables du fichier `.env` :
 
 ### La commande n'est pas reconnue
 
-**Symptôme :** `pyUPSTIlatex: command not found`
+**Symptôme :** `pyupstilatex: command not found`
 
 **Solutions :**
 
@@ -1130,7 +1130,7 @@ pyUPSTIlatex utilise les variables du fichier `.env` :
 
 1. Vérifier l'ordre : options globales **avant** la commande
 2. Vérifier l'orthographe des options
-3. Utiliser `pyUPSTIlatex COMMANDE --help` pour voir les options disponibles
+3. Utiliser `pyupstilatex COMMANDE --help` pour voir les options disponibles
 
 ### La compilation échoue
 
@@ -1138,8 +1138,8 @@ pyUPSTIlatex utilise les variables du fichier `.env` :
 
 **Solutions :**
 
-1. Vérifier les infos du document : `pyUPSTIlatex infos fichier.tex`
-2. Tester en mode simulation : `pyUPSTIlatex compile --dry-run fichier.tex`
+1. Vérifier les infos du document : `pyupstilatex infos fichier.tex`
+2. Tester en mode simulation : `pyupstilatex compile --dry-run fichier.tex`
 3. Vérifier les packages LaTeX installés
 4. Consulter les logs de compilation
 
