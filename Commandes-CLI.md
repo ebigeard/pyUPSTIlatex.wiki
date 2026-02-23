@@ -320,15 +320,14 @@ La commande affiche :
 ════════════════════════════════════════════════════════════════════════════════════════
 LISTE des fichiers UPSTI_document contenus dans : C:\PT\Dynamique\TD
 ════════════════════════════════════════════════════════════════════════════════════════
-  D:\tmp\DynTest\TD\Appontage\LaTeX\PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex     │ v1 - UPSTI_Document
-  D:\...\TD\Arbre de navire\LaTeX\PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex │ v1 - UPSTI_Document
-  D:\...\LaTeX\PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex                         │ v1 - UPSTI_Document
-  D:\tmp\DynTest\TD\Hélicoptère\LaTeX\PFD-PT-TD-helicoptere.tex                          │ v1 - UPSTI_Document
-  D:\tmp\DynTest\TD\Indicateur de virage\LaTeX\PFD-PT-TD-indicateur_de_virage.tex        │ v1 - UPSTI_Document
-  D:\...\Indicateur de virage\LaTeX\src\Variante\[Dyn][TD]Indicateur_de_virage - TEC.tex │ v1 - UPSTI_Document
-  D:\tmp\DynTest\TD\Lecteur de DVD\LaTeX\PFD-PT-TD-lecteur_de_dvd.tex                    │ v1 - UPSTI_Document
+  C:\PT\Dynamique\TD\Appontage\LaTeX\PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex    │ v1 - UPSTI_Document
+  C:\...\TD\Arbre de navire\LaTeX\PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex │ v1 - UPSTI_Document
+  C:\PT\Dynamique\TD\LaTeX\PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex             │ v1 - UPSTI_Document
+  C:\PT\Dynamique\TD\Hélicoptère\LaTeX\PFD-PT-TD-helicoptere.tex                         │ v1 - UPSTI_Document
+  C:\PT\Dynamique\TD\Indicateur de virage\LaTeX\PFD-PT-TD-indicateur_de_virage.tex       │ v1 - UPSTI_Document
+  C:\PT\Dynamique\TD\Lecteur de DVD\LaTeX\PFD-PT-TD-lecteur_de_dvd.tex                   │ v1 - UPSTI_Document
 ────────────────────────────────────────────────────────────────────────────────────────
-  Total de 7 document(s) trouvé(s).
+  Total de 6 document(s) trouvé(s).
 ════════════════════════════════════════════════════════════════════════════════════════
 ```
 
@@ -438,54 +437,67 @@ pyupstilatex --no-verbose -L compilation.log compile cours/
 **Pour un fichier unique :**
 
 ```
-═══════════════════════════════════════════════════════════
-COMPILATION de TD01-cinematique.tex
-═══════════════════════════════════════════════════════════
-
-✓ Détection de la version : v2.0 - UPSTI_Document
-✓ Compilation prof : TD01-cinematique-prof.pdf
-✓ Compilation élève : TD01-cinematique-eleve.pdf
-✓ Upload FTP : OK
-
-───────────────────────────────────────────────────────────
-✓ Compilation réussie
-───────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════
+COMPILATION de D:\tmp\DynTest_vide\Arbre de navire\LaTeX\[Dyn][TD]Arbre_de_navire.tex
+════════════════════════════════════════════════════════════════════════════════════════
+────────────────────────────────────────────────────────────────────────────────────────
+Préparation de la compilation
+────────────────────────────────────────────────────────────────────────────────────────
+  Vérification de l'intégrité du fichier
+  Détection de la version du document
+  Lecture des paramètres de compilation
+  Lecture des métadonnées du fichier tex
+  Vérification de l'id unique du document
+    └─ i : L'id unique n'était pas dans le bon format (EB:1506861790). Il a été corrigé: EB1506861790
+  Vérification du nom de fichier
+    └─ ! : Métadonnée 'thematiques' introuvable. On conserve le nom de fichier initial.
+  Génération du QR code du document
+────────────────────────────────────────────────────────────────────────────────────────
+Compilation du document LaTeX
+────────────────────────────────────────────────────────────────────────────────────────
+  Préparation de la compilation (environnement et fichiers à compiler)
+  Compilation de la version élève (passe n°1)
+  Compilation de la version élève (passe n°2)
+  Compilation de la version élève [dys] (passe n°1)
+  Compilation de la version élève [dys] (passe n°2)
+  Compilation de la version prof (passe n°1)
+  Compilation de la version prof (passe n°2)
+────────────────────────────────────────────────────────────────────────────────────────
+Post-traitements après compilation
+────────────────────────────────────────────────────────────────────────────────────────
+  Copie des fichiers compilés dans le dossier cible
+  Création du fichier miniature (thumbnail)
+  Création du fichier zip
+  Création du fichier de synthèse JSON à uploader
+  Upload des fichiers sur le FTP
+  Déclenchement du webhook
+════════════════════════════════════════════════════════════════════════════════════════
+  WARNING : Compilation partiellement réussie
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 **Pour un dossier :**
 
 ```
-═══════════════════════════════════════════════════════════
-COMPILATION de cours/
-═══════════════════════════════════════════════════════════
-
+════════════════════════════════════════════════════════════════════════════════════════
+COMPILATION de D:\tmp\DynTest
+════════════════════════════════════════════════════════════════════════════════════════
+────────────────────────────────────────────────────────────────────────────────────────
 Recherche de tous les fichiers tex UPSTI_document à compiler
-───────────────────────────────────────────────────────────
-
-CI01-cinematique.tex  │ v2.0 - UPSTI_Document
-CI02-dynamique.tex    │ v2.0 - UPSTI_Document
-CI03-energetique.tex  │ v2.0 - upsti-latex
-
-───────────────────────────────────────────────────────────
-Souhaitez-vous réellement compiler ces 3 documents
-(la procédure peut être très longue) ? (O/N)
-───────────────────────────────────────────────────────────
- > O
-
+────────────────────────────────────────────────────────────────────────────────────────
+  PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex        │ v1 - UPSTI_Document
+  PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex  │ v1 - UPSTI_Document
+  PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex       │ v1 - UPSTI_Document
+  PFD-PT-TD-helicoptere.tex                               │ v1 - UPSTI_Document
+  PFD-PT-TD-indicateur_de_virage.tex                      │ v1 - UPSTI_Document
+  PFD-PT-TD-lecteur_de_dvd.tex                            │ v1 - UPSTI_Document
+────────────────────────────────────────────────────────────────────────────────────────
+Souhaitez-vous réellement compiler ces 6 documents (la procédure peut-être très longue) ? (O/N)
+────────────────────────────────────────────────────────────────────────────────────────
+ > o
+────────────────────────────────────────────────────────────────────────────────────────
 Démarrage de la compilation...
-───────────────────────────────────────────────────────────
-1/3 - CI01-cinematique.tex
-  ✓ OK !
-2/3 - CI02-dynamique.tex
-  ⚠ Compilation partielle
-3/3 - CI03-energetique.tex
-  ✓ OK !
-
-───────────────────────────────────────────────────────────
-Compilation terminée :
-  - 1 fichier partiellement compilé :
-      - CI02-dynamique.tex
-───────────────────────────────────────────────────────────
+────────────────────────────────────────────────────────────────────────────────────────
 ```
 
 ---
