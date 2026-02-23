@@ -563,7 +563,7 @@ La commande `poly` fonctionne en **deux étapes** :
 Lorsqu'on passe un **dossier** en argument :
 
 ```bash
-pyupstilatex poly --type td TD/semestre1/
+pyupstilatex poly C:\PT\Dynamique\TD
 ```
 
 1. Scan du dossier pour trouver les fichiers compatibles
@@ -573,11 +573,14 @@ pyupstilatex poly --type td TD/semestre1/
 **Structure créée :**
 
 ```
-TD/semestre1/
-├── TD01.tex
-├── TD02.tex
-├── TD03.tex
-└── _poly/
+📁 C:/PT/Dynamique/TD
+├── 📁 Appontage
+├── 📁 Arbre de navire
+├── 📁 Bras de robot
+├── 📁 Hélicoptère
+├── 📁 Indicateur de virage
+├── 📁 Lecteur de DVD
+└── 📁 _poly/
     └── poly.yaml
 ```
 
@@ -586,7 +589,7 @@ TD/semestre1/
 Lorsqu'on passe le **fichier YAML** en argument :
 
 ```bash
-pyupstilatex poly TD/semestre1/_poly/poly.yaml
+pyupstilatex poly C:/PT/Dynamique/TD/_poly/poly.yaml
 ```
 
 1. Lecture du fichier YAML
@@ -606,7 +609,8 @@ version_latex: UPSTI_Document
 metadonnees:
   type_document: td
   titre: Dynamique
-  thematique: pfd
+  thematiques:
+  - pfd
   variante: jean-zay
   classe: PT
   version: '1.0'
@@ -629,30 +633,27 @@ logo: ../../../../Cours/LaTeX/src/images/Pdg-dynamique.png
 fichiers:
 - section: TD d'application directe du cours
   liste:
-  - D:/tmp/DynTest/TD/Matrices d'inertie/LaTeX/PFD-PT-TD-calcul_de_matrices_d_inertie.tex
+  - C:/PT/Dynamique/TD/Lecteur de DVD/LaTeX/PFD-PT-TD-lecteur_de_dvd.tex
 - section: TD
   liste:
-  - D:/tmp/DynTest/TD/Appontage/LaTeX/PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex
-  - D:/tmp/DynTest/TD/Arbre de navire/LaTeX/PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex
-  - D:/tmp/DynTest/TD/Bras de robot à muscles artificiels/LaTeX/PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex
-  - D:/tmp/DynTest/TD/Équilibreuse/LaTeX/PFD-PT-TD-equilibreuse.tex
+  - C:/PT/Dynamique/TD/Appontage/LaTeX/PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex
+  - C:/PT/Dynamique/TD/Arbre de navire/LaTeX/PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex
+  - C:/PT/Dynamique/TD/Bras de robot à muscles artificiels/LaTeX/PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex
+  - C:/PT/Dynamique/TD/Hélicoptère/LaTeX/PFD-PT-TD-helicoptere.tex
+  - C:/PT/Dynamique/TD/Indicateur de virage/LaTeX/PFD-PT-TD-indicateur_de_virage.tex
 ```
 
 ### Exemples
 
 ```bash
 # Étape 1 : Créer le fichier YAML pour les TD
-pyupstilatex poly TD/semestre1/
+pyupstilatex poly C:/PT/Dynamique/TD
 
 # Éditer le fichier généré si nécessaire
-# nano TD/semestre1/_poly/poly.yaml
+# nano C:/PT/Dynamique/TD/_poly/poly.yaml
 
 # Étape 2 : Compiler le poly
-pyupstilatex poly TD/semestre1/_poly/poly.yaml
-
-# Tout en une fois avec un type spécifique
-pyupstilatex poly --type colle colles/S1/
-pyupstilatex poly colles/S1/_poly/poly.yaml
+pyupstilatex poly C:/PT/Dynamique/TD/_poly/poly.yaml
 ```
 
 ### Sortie
@@ -660,36 +661,49 @@ pyupstilatex poly colles/S1/_poly/poly.yaml
 **Étape 1 (génération YAML) :**
 
 ```
-═══════════════════════════════════════════════════════════
-CRÉATION DU FICHIER YAML à partir de TD/semestre1/
-═══════════════════════════════════════════════════════════
-
-✓ 5 documents trouvés
-✓ Fichier YAML créé : TD/semestre1/_poly/poly.yaml
-
-Prochaine étape :
-  1. Éditer le fichier poly.yaml si nécessaire
-  2. Compiler le poly avec :
-     pyupstilatex poly TD/semestre1/_poly/poly.yaml
-
-───────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════
+CRÉATION DU FICHIER YAML à partir de C:\PT\Dynamique\TD
+════════════════════════════════════════════════════════════════════════════════════════
+  Récupération de la liste des fichiers tex dans le dossier
+    └─ ✓ : 6 fichiers trouvés dans le dossier.
+  Récupération des informations du cours associé
+    └─ ✓ : Informations correctement récupérées depuis : C:\PT\Dynamique\Cours\LaTeX\PFD-PT-CO-dynamique.tex
+  Filtrage des documents de type "Travaux Dirigés" et récupération des infos nécessaires
+    └─ ✓ : 6 fichiers de type "Travaux Dirigés" trouvés
+  Génération du fichier YAML
+    └─ ✓ : Fichier YAML créé : C:\PT\Dynamique\TD\_poly\poly.yaml
+════════════════════════════════════════════════════════════════════════════════════════
+  OK : Le fichier YAML a été créé avec succès
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 **Étape 2 (compilation) :**
 
 ```
-═══════════════════════════════════════════════════════════
+════════════════════════════════════════════════════════════════════════════════════════
 CRÉATION DU POLY à partir du fichier YAML
-═══════════════════════════════════════════════════════════
-
-✓ Lecture du fichier poly.yaml
-✓ 4 documents inclus (1 exclu)
-✓ Génération du poly prof : poly-TD-S1-prof.pdf
-✓ Génération du poly élève : poly-TD-S1-eleve.pdf
-
-───────────────────────────────────────────────────────────
-✓ Les polys PDF ont été créés avec succès
-───────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════
+  Lecture du fichier YAML et récupération des données
+    └─ ✓ : Données YAML récupérées avec succès
+  Création du fichier de page de garde
+    └─ ✓ : Page de garde créée : C:\PT\Dynamique\TD\_poly\page_de_garde\LaTeX\pdg_tmp.tex
+  Compilation de la page de garde
+    ├─ i : L'id unique (EB1771883268) a été créé et ajouté au fichier.
+    └─ i : Le fichier a été renommé : PFD-PT-TD-dynamique.tex
+  Préparation de la création des PDF
+    └─ ✓ : Tout est prêt pour la création des fichiers PDF
+────────────────────────────────────────────────────────────────────────────────────────
+Création des fichiers PDF à partir des fichiers sources
+────────────────────────────────────────────────────────────────────────────────────────
+  Création du fichier PDF : PFD-PT-TD-dynamique-poly.pdf
+    └─ ✓ : PDF créé avec succès
+  Création du fichier PDF : PFD-PT-TD-dynamique-poly-prof.pdf
+    └─ ✓ : PDF créé avec succès
+  Création du fichier PDF : PFD-PT-TD-dynamique-poly-dys.pdf
+    └─ ✓ : PDF créé avec succès
+════════════════════════════════════════════════════════════════════════════════════════
+  OK : Les polys PDF ont été créés avec succès
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 ---
@@ -755,19 +769,16 @@ Récupération de la configuration depuis https://s2i.bigeard.me
 **Si le fichier est à jour :**
 
 ```
-═══════════════════════════════════════════════════════════
+════════════════════════════════════════════════════════════════════════════════════════
 MISE À JOUR du fichier de configuration : pyUPSTIlatex.json
-═══════════════════════════════════════════════════════════
-
-Vérification de la version du fichier pyUPSTIlatex.json...
-  ✓ Version actuelle : 2.0.5 (2026-02-15)
-
-Récupération de la configuration depuis https://s2i.bigeard.me
-  ✓ Version distante récupérée : 2.0.5 (2026-02-15)
-
-───────────────────────────────────────────────────────────
-ℹ pyUPSTIlatex.json est à jour.
-───────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════
+  Vérification de la version du fichier pyUPSTIlatex.json, s'il existe...
+    └─ ✓ : Version actuelle : 1.0.7 (23/02/2026)
+  Récupération de la configuration depuis https://s2i.bigeard.me
+    └─ ✓ : Version distante récupérée : 1.0.7 (23/02/2026)
+════════════════════════════════════════════════════════════════════════════════════════
+  INFO : pyUPSTIlatex.json est à jour
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 **Si une mise à jour est disponible :**
