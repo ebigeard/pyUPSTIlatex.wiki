@@ -393,7 +393,7 @@ SITE_SECRET_KEY=votre-cle-secrete
 ### Test de base
 
 ```bash
-pyUPSTIlatex --version
+pyupstilatex --version
 ```
 
 Résultat attendu : `pyUPSTIlatex version 2.0.0`
@@ -404,10 +404,10 @@ Si vous avez des fichiers LaTeX compatibles :
 
 ```bash
 # Afficher les informations d'un document
-pyUPSTIlatex infos chemin/vers/document.tex
+pyupstilatex infos chemin/vers/document.tex
 
 # Lister les fichiers compatibles dans un dossier
-pyUPSTIlatex liste-fichiers chemin/vers/dossier
+pyupstilatex liste-fichiers chemin/vers/dossier
 ```
 
 ### Désactiver l'environnement virtuel
@@ -466,7 +466,7 @@ Ce package remplacera à terme `UPSTI_Document`. Il sera disponible via CTAN et 
 Compiler un document test pour vérifier que les packages sont accessibles :
 
 ```bash
-pyUPSTIlatex compile document-test.tex
+pyupstilatex compile document-test.tex
 ```
 
 ---
@@ -609,7 +609,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 **Solution** :
 
-- Utiliser des guillemets autour des chemins : `pyUPSTIlatex compile "C:\Mon Dossier\document.tex"`
+- Utiliser des guillemets autour des chemins : `pyupstilatex compile "C:\Mon Dossier\document.tex"`
 - Ou éviter les espaces dans les noms de dossiers/fichiers
 
 ### Encodage des caractères
