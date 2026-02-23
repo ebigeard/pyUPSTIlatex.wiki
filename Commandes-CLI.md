@@ -317,16 +317,19 @@ La commande affiche :
 **Exemple de sortie :**
 
 ```
-═══════════════════════════════════════════════════════════
-LISTE des fichiers UPSTI_document contenus dans : cours/
-═══════════════════════════════════════════════════════════
-
-CI01-cinematique.tex          │ v2.0 - UPSTI_Document
-CI02-dynamique.tex            │ v2.0 - UPSTI_Document
-CI03-energetique.tex          │ v2.0 - upsti-latex
-
-3 fichier(s) trouvé(s)
-───────────────────────────────────────────────────────────
+════════════════════════════════════════════════════════════════════════════════════════
+LISTE des fichiers UPSTI_document contenus dans : C:\PT\Dynamique\TD
+════════════════════════════════════════════════════════════════════════════════════════
+  D:\tmp\DynTest\TD\Appontage\LaTeX\PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex     │ v1 - UPSTI_Document
+  D:\...\TD\Arbre de navire\LaTeX\PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex │ v1 - UPSTI_Document
+  D:\...\LaTeX\PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex                         │ v1 - UPSTI_Document
+  D:\tmp\DynTest\TD\Hélicoptère\LaTeX\PFD-PT-TD-helicoptere.tex                          │ v1 - UPSTI_Document
+  D:\tmp\DynTest\TD\Indicateur de virage\LaTeX\PFD-PT-TD-indicateur_de_virage.tex        │ v1 - UPSTI_Document
+  D:\...\Indicateur de virage\LaTeX\src\Variante\[Dyn][TD]Indicateur_de_virage - TEC.tex │ v1 - UPSTI_Document
+  D:\tmp\DynTest\TD\Lecteur de DVD\LaTeX\PFD-PT-TD-lecteur_de_dvd.tex                    │ v1 - UPSTI_Document
+────────────────────────────────────────────────────────────────────────────────────────
+  Total de 7 document(s) trouvé(s).
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 ---
