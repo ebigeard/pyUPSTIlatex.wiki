@@ -16,6 +16,37 @@ Installer et configurer pyUPSTIlatex (voir la documentation [ici](https://github
 
 Je vous conseille de regrouper vos documents dans des dossiers par thématique.
 
+```text
+PT/
+├── 📁 01-dynamique/
+│   ├── 📁 Cours/              
+│   │   ├── 📁 pfd              
+│   │   │   ├── 📁 src          # Sources (images, etc.)
+│   │   │   └── nom_cours.tex       # Fichier LaTeX
+│   │   └── 📁 methodes_energetiques/              
+│   │       ├── 📁 src          # Sources (images, etc.)
+│   │       └── nom_cours.tex       # Fichier LaTeX
+│   ├── 📁 TD/              
+│   │   ├── 📁 nom_du_td_1/              
+│   │   │   ├── 📁 src          # Sources (images, etc.)
+│   │   │   └── nom_td.tex       # Fichier LaTeX
+│   │   ├── 📁 nom_du_td_2              
+│   │   │   ├── 📁 src          # Sources (images, etc.)
+│   │   │   └── nom_td.tex       # Fichier LaTeX
+│   │   └── 📁 nom_du_td_3/              
+│   │       ├── 📁 src          # Sources (images, etc.)
+│   │       └── nom_td.tex       # Fichier LaTeX
+├── 📁 02-rdm/
+│   ├── 📁 Cours/              
+│   │   ├── 📁 src              # Sources (images, etc.)
+│   │   └── nom_cours.tex           # Fichier LaTeX
+│   ├── 📁 TD/              
+│   │   ├── 📁 nom_du_td_1/              
+│   │   │   ├── 📁 src          # Sources (images, etc.)
+│   │   │   └── nom_td.tex       # Fichier LaTeX
+etc.
+```
+
 Ensuite, pour chaque dossier, il faut exécuter la commande :
 
 ```bash
