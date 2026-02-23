@@ -40,6 +40,19 @@ L'idée est de créer une surcouche python qui n'empêchera pas la gestion class
 
 **pyUPSTIlatex** est donc une application python qui sera utilisée pour cette gestion globale des documents.
 
+# Architecture et source de données
+
+**pyUPSTIlatex** utilise un fichier `pyUSPTIlatex.json` comme source de données. Ce fichier peut être mis à jour automatiquement en utilisant la commande `pyupstilatex update-config`. Il peut aussi se télécharger à l'adresse suivante : https://s2i.bigeard.me/pyUPSTIlatex.
+
+Ce fichier JSON contient les définitions :
+
+- de toutes les métadonnées utilisables dans un document `upsti-latex` (ou par rétrocompatibilité, pour certaines, dans `UPSTI_Document`) ainsi que pour chacune d'entre elles, la liste des valeurs prises en charge (lorsque c'est nécessaire, par exemple pour les classes ou filières) ;
+- des différentes variantes d'affichage des documents (selon les lycées) ;
+- de tous les programmes de SI de CPGE depuis 2013 (toutes les filières), avec la liste des compétences, connaissances associées et commentaires pour chaque programme.
+
+Il est possible de surcharger ce fichier (personnalisation, ajouts, etc.) en suivant la démarche présentée dans le wiki [Configuration et personnalisation](https://github.com/ebigeard/pyUPSTIlatex/wiki/Configuration-et-personnalisation#2-configuration-json)
+
+
 # Structure du projet
 
 ```text
