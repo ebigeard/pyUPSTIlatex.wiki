@@ -438,7 +438,7 @@ pyupstilatex --no-verbose -L compilation.log compile cours/
 
 ```
 ════════════════════════════════════════════════════════════════════════════════════════
-COMPILATION de D:\tmp\DynTest_vide\Arbre de navire\LaTeX\[Dyn][TD]Arbre_de_navire.tex
+COMPILATION de C:\PT\Dynamique\TD\Arbre de navire\LaTeX\[Dyn][TD]Arbre_de_navire.tex
 ════════════════════════════════════════════════════════════════════════════════════════
 ────────────────────────────────────────────────────────────────────────────────────────
 Préparation de la compilation
@@ -447,10 +447,11 @@ Préparation de la compilation
   Détection de la version du document
   Lecture des paramètres de compilation
   Lecture des métadonnées du fichier tex
+    └─ i : Métadonnées overridées depuis le fichier de paramètres (Métadonnée(s) changée(s) : thematiques)
   Vérification de l'id unique du document
     └─ i : L'id unique n'était pas dans le bon format (EB:1506861790). Il a été corrigé: EB1506861790
   Vérification du nom de fichier
-    └─ ! : Métadonnée 'thematiques' introuvable. On conserve le nom de fichier initial.
+    └─ i : Le fichier a été renommé : PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex
   Génération du QR code du document
 ────────────────────────────────────────────────────────────────────────────────────────
 Compilation du document LaTeX
@@ -471,8 +472,9 @@ Post-traitements après compilation
   Création du fichier de synthèse JSON à uploader
   Upload des fichiers sur le FTP
   Déclenchement du webhook
+  Nettoyage des fichiers temporaires
 ════════════════════════════════════════════════════════════════════════════════════════
-  WARNING : Compilation partiellement réussie
+  OK : Compilation réussie
 ════════════════════════════════════════════════════════════════════════════════════════
 ```
 
@@ -480,7 +482,7 @@ Post-traitements après compilation
 
 ```
 ════════════════════════════════════════════════════════════════════════════════════════
-COMPILATION de D:\tmp\DynTest
+COMPILATION de C:\PT\Dynamique\TD
 ════════════════════════════════════════════════════════════════════════════════════════
 ────────────────────────────────────────────────────────────────────────────────────────
 Recherche de tous les fichiers tex UPSTI_document à compiler
@@ -498,6 +500,21 @@ Souhaitez-vous réellement compiler ces 6 documents (la procédure peut-être tr
 ────────────────────────────────────────────────────────────────────────────────────────
 Démarrage de la compilation...
 ────────────────────────────────────────────────────────────────────────────────────────
+  1/6 - PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex
+    └─ i : Métadonnées overridées depuis le fichier de paramètres (Métadonnée(s) changée(s) : thematiques)
+  2/6 - PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex
+    └─ i : Métadonnées overridées depuis le fichier de paramètres (Métadonnée(s) changée(s) : thematiques)
+  3/6 - PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex
+    └─ i : Métadonnées overridées depuis le fichier de paramètres (Métadonnée(s) changée(s) : thematiques)
+  4/6 - PFD-PT-TD-helicoptere.tex
+    └─ i : Métadonnées overridées depuis le fichier de paramètres (Métadonnée(s) changée(s) : thematiques)
+  5/6 - PFD-PT-TD-indicateur_de_virage.tex
+    └─ i : Métadonnées overridées depuis le fichier de paramètres (Métadonnée(s) changée(s) : thematiques)
+  6/6 - PFD-PT-TD-lecteur_de_dvd.tex
+    └─ i : Métadonnées overridées depuis le fichier de paramètres (Métadonnée(s) changée(s) : thematiques)
+════════════════════════════════════════════════════════════════════════════════════════
+  Compilation terminée
+════════════════════════════════════════════════════════════════════════════════════════
 ```
 
 ---
