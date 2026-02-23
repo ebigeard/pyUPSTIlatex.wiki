@@ -148,7 +148,7 @@ Le fichier `custom/pyUPSTIlatex.json` permet de surcharger la configuration par 
 - `"remove"` : supprimer des clés de configuration
 - `"create_or_modify"` : ajouter ou modifier des valeurs
 
-Voir la documentation principale pour plus de détails.
+Il suffit de reprendre la structure JSON du fichier original et de suivre les exemples donnés dans le dossier custom.
 
 ## 3. Surcharge de templates
 
