@@ -77,7 +77,7 @@ Pour ouvrir le dossier « Envoyer vers », lancez la commande suivante depuis la
 shell:SendTo
 ```
 
-Pour ajouter une commande au menu, copiez simplement le fichier `.cmd` dans ce dossier.
+Pour ajouter une commande au menu, copiez simplement le fichier `.cmd` dans ce dossier... ou mieux : y créer un raccourci !
 
 ## YAML
 
