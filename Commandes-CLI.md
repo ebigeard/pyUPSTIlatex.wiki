@@ -183,7 +183,7 @@ INFOS : TD01-cinematique.tex
              Variante => Lycée Jean Zay
      Type de document => Travaux Dirigés
                Classe => PT
-          Thématiques => ['Cinématique']
+          Thématiques => Cinématique
     Titre du document => Cinématique
   Titre de l'activité => Appontage sur le Charles de Gaulle
                Auteur => Emmanuel BIGEARD
