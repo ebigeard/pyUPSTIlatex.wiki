@@ -386,6 +386,32 @@ pyupstilatex compile --dry-run document.tex
 pyupstilatex compile --mode deep --dry-run cours/
 ```
 
+#### `--verbose` / `-v`
+
+Niveau de verbosité de la compilation.
+
+**Valeurs possibles :**
+
+- `normal` (défaut) : affiche les erreurs et warnings
+- `all` : affiche tout, y compris les détails des erreurs (lignes d'erreur du `.log` LaTeX, messages HTTP du webhook, etc.)
+- `silent` : n'affiche rien
+
+> **Conseil** : Utilisez `--verbose all` pour diagnostiquer rapidement un problème de compilation ou de déploiement (affichage détaillé de chaque étape et des erreurs LaTeX).
+
+**Exemple :**
+
+```bash
+# Compilation standard (défaut : erreurs et warnings uniquement)
+pyupstilatex compile document.tex
+
+# Compilation avec affichage complet (toutes les étapes + détails erreurs)
+pyupstilatex compile --verbose all document.tex
+pyupstilatex compile -v all document.tex
+
+# Compilation silencieuse
+pyupstilatex compile --verbose silent cours/
+```
+
 ### Comportement
 
 #### Compilation d'un fichier unique
@@ -610,37 +636,37 @@ metadonnees:
   type_document: td
   titre: Dynamique
   thematiques:
-  - pfd
+    - pfd
   variante: jean-zay
   classe: PT
-  version: '1.0'
+  version: "1.0"
   competences:
     PTSI-PT:
-      '2021':
-      - B2-10
-      - B2-12
-      - C1-05
-      - C2-08
-      - C2-09
-      - F2-03
+      "2021":
+        - B2-10
+        - B2-12
+        - C1-05
+        - C2-08
+        - C2-09
+        - F2-03
 
 parametres_compilation:
   versions_accessibles:
-  - dys
+    - dys
 
 logo: ../../../../Cours/LaTeX/src/images/Pdg-dynamique.png
 
 fichiers:
-- section: TD d'application directe du cours
-  liste:
-  - C:/PT/Dynamique/TD/Lecteur de DVD/LaTeX/PFD-PT-TD-lecteur_de_dvd.tex
-- section: TD
-  liste:
-  - C:/PT/Dynamique/TD/Appontage/LaTeX/PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex
-  - C:/PT/Dynamique/TD/Arbre de navire/LaTeX/PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex
-  - C:/PT/Dynamique/TD/Bras de robot à muscles artificiels/LaTeX/PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex
-  - C:/PT/Dynamique/TD/Hélicoptère/LaTeX/PFD-PT-TD-helicoptere.tex
-  - C:/PT/Dynamique/TD/Indicateur de virage/LaTeX/PFD-PT-TD-indicateur_de_virage.tex
+  - section: TD d'application directe du cours
+    liste:
+      - C:/PT/Dynamique/TD/Lecteur de DVD/LaTeX/PFD-PT-TD-lecteur_de_dvd.tex
+  - section: TD
+    liste:
+      - C:/PT/Dynamique/TD/Appontage/LaTeX/PFD-PT-TD-appontage_sur_le_charles_de_gaulle.tex
+      - C:/PT/Dynamique/TD/Arbre de navire/LaTeX/PFD-PT-TD-arbre_de_navire_phenomenes_gyroscopiques.tex
+      - C:/PT/Dynamique/TD/Bras de robot à muscles artificiels/LaTeX/PFD-PT-TD-bras_de_robot_a_muscles_artificiels.tex
+      - C:/PT/Dynamique/TD/Hélicoptère/LaTeX/PFD-PT-TD-helicoptere.tex
+      - C:/PT/Dynamique/TD/Indicateur de virage/LaTeX/PFD-PT-TD-indicateur_de_virage.tex
 ```
 
 ### Exemples
@@ -888,7 +914,7 @@ Recherche de tous les fichiers tex UPSTI_document à traiter
 ────────────────────────────────────────────────────────────────────────────────────────
 Vos choix pour ces fichiers
 ────────────────────────────────────────────────────────────────────────────────────────
-  Indiquer les numéros des fichiers qui devront être complètement ignorés, séparés par des virgules (ex: 2,5,7). Laisser vide pour traiter tous les fichiers. 
+  Indiquer les numéros des fichiers qui devront être complètement ignorés, séparés par des virgules (ex: 2,5,7). Laisser vide pour traiter tous les fichiers.
     >
 ----------------------------------------------------------------------------------------
   Indiquer les numéros des fichiers qui ne devront pas être automatiquement compilés, séparés par des virgules (ex: 2,5,7). Laisser vide pour traiter tous les fichiers.
@@ -1002,8 +1028,8 @@ pyupstilatex infos TD/probleme.tex
 # 3. Tester la compilation en mode simulation
 pyupstilatex compile --dry-run TD/probleme.tex
 
-# 4. Compiler en mode détaillé avec log
-pyupstilatex -L debug.log compile TD/probleme.tex
+# 4. Compiler en mode détaillé avec log (--verbose all pour voir toutes les étapes)
+pyupstilatex -L debug.log compile --verbose all TD/probleme.tex
 ```
 
 ### Workflow 6 : Maintenance régulière
